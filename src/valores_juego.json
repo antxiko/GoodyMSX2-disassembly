@@ -1,0 +1,331 @@
+{
+ "bios": {
+  "4d": "WRTVRM: un byte a la VRAM",
+  "56": "FILVRM: llena un trozo de VRAM",
+  "5c": "LDIRVM: de la RAM a la VRAM",
+  "5f": "CHGMOD: cambia de pantalla",
+  "62": "CHGCLR: cambia los colores",
+  "141": "SNSMAT: una fila del teclado",
+  "d5": "GTSTCK: la palanca",
+  "d8": "GTTRIG: el disparo"
+ },
+ "clase": {
+  "aec6": "sala",
+  "aecb": "sala",
+  "aec5": "decorado",
+  "aedb": "loseta",
+  "aebd": "mando",
+  "aebe": "mando",
+  "aecf": "jugador",
+  "aed4": "avisos",
+  "aeaf": "salvo",
+  "b132": "montacargas",
+  "aed7": "sala1",
+  "43e6": "escalera",
+  "aede": "boton",
+  "af58": "choque",
+  "af6b": "borde",
+  "aec3": "son"
+ },
+ "campo": {
+  "f": "tipo",
+  "11": "choque",
+  "24": "borde"
+ },
+ "enum": {
+  "sala": {
+   "42": "la tienda",
+   "54": "la del titulo",
+   "3b": "la caja fuerte",
+   "41": "el calabozo",
+   "50": "la guarida",
+   "52": "la calle del banco",
+   "28": "el estanque, en medio",
+   "27": "el estanque, a la izquierda",
+   "29": "el estanque, a la derecha",
+   "0d": "la del patio, 13",
+   "06": "la mansion, 6"
+  },
+  "decorado": {
+   "3f": "el del tren del metro",
+   "45": "el de la calle del banco"
+  },
+  "loseta": {
+   "00": "aire",
+   "4e": "desde 0x4E no hay pared",
+   "3c": "el pedestal de las herramientas",
+   "32": "tablon o montacargas",
+   "2c": "el agua del estanque",
+   "66": "escalera, lado izquierdo",
+   "69": "escalera, lado derecho",
+   "3a": "agua",
+   "0b": "agua",
+   "0c": "agua",
+   "14": "agua"
+  },
+  "mando": {
+   "0f": "a la vez arriba, abajo, izquierda y derecha",
+   "02": "solo abajo",
+   "20": "solo la tecla de la escalera"
+  }
+ },
+ "bits": {
+  "mando": {
+   "0": "arriba",
+   "1": "abajo",
+   "2": "izquierda",
+   "3": "derecha",
+   "4": "disparo",
+   "5": "la tecla de la escalera"
+  },
+  "jugador": {
+   "2": "en el aire",
+   "3": "muerto",
+   "6": "sobre el montacargas"
+  },
+  "avisos": {
+   "0": "Goody no manda",
+   "1": "parado del todo",
+   "3": "puede usar herramientas",
+   "7": "se lo llevan"
+  },
+  "salvo": {
+   "3": "nada le para ni le mata",
+   "5": "las paredes no le paran"
+  },
+  "montacargas": {
+   "6": "en marcha",
+   "7": "sube"
+  },
+  "sala1": {
+   "4": "obstaculo ya mirado",
+   "5": "ya ha entrado",
+   "6": "letrero ya puesto"
+  },
+  "escalera": {
+   "0": "puesta",
+   "1": "Goody la toca",
+   "2": "sube o baja"
+  },
+  "boton": {
+   "0": "apretado ahora",
+   "1": "apretado en la vuelta anterior"
+  },
+  "choque": {
+   "0": "le han dado",
+   "1": "ya esta en ello",
+   "2": "tira",
+   "3": "salta",
+   "4": "pared a la izquierda",
+   "5": "pared a la derecha",
+   "6": "suelo debajo",
+   "7": "pared encima"
+  },
+  "borde": {
+   "0": "quieto",
+   "1": "muerto",
+   "2": "en el segundo paso",
+   "3": "saltando",
+   "4": "a la izquierda del todo",
+   "5": "a la derecha del todo",
+   "6": "abajo del todo",
+   "7": "arriba del todo"
+  },
+  "son": {
+   "6": "ha pasado un segundo",
+   "7": "hay musica"
+  }
+ },
+ "param": {
+  "77af": {
+   "E": "cuadros por postura",
+   "B": "ultima postura",
+   "C": "primera postura"
+  },
+  "795b": {
+   "B": "tipo",
+   "C": "postura",
+   "H": "fila",
+   "L": "fila, fraccion",
+   "D": "columna",
+   "E": "columna, fraccion",
+   "A": "velocidad en X"
+  },
+  "7b04": {
+   "A": "tipo"
+  },
+  "7b26": {
+   "A": "tipo",
+   "C": "postura"
+  },
+  "7b54": {
+   "A": "tipo",
+   "C": "que hoja de la puerta"
+  },
+  "786e": {
+   "BC": "vueltas de espera"
+  },
+  "787b": {
+   "B": "fila",
+   "C": "columna",
+   "D": "alto",
+   "E": "ancho"
+  },
+  "9a55": {
+   "A": "letra",
+   "B": "fila",
+   "C": "columna",
+   "DE": "mascaras de la letra"
+  },
+  "9a80": {
+   "A": "loseta"
+  },
+  "8f1c": {
+   "A": "loseta",
+   "B": "fila",
+   "C": "columna"
+  },
+  "780b": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "96f3": {
+   "HL": "el numero",
+   "A": "cuantas cifras",
+   "B": "fila",
+   "C": "columna"
+  },
+  "785b": {
+   "A": "por cuanto",
+   "DE": "lo que se multiplica"
+  },
+  "832b": {
+   "H": "fila de arriba",
+   "L": "fila de abajo"
+  },
+  "833c": {
+   "H": "columna izquierda",
+   "L": "columna derecha"
+  },
+  "9a9f": {
+   "H": "principio de uno",
+   "L": "final de uno",
+   "D": "principio del otro",
+   "E": "final del otro"
+  },
+  "7a56": {
+   "L": "ancho para chocar",
+   "E": "alto para chocar"
+  },
+  "7a8e": {
+   "L": "ancho para chocar",
+   "E": "alto para chocar"
+  },
+  "7ab8": {
+   "L": "ancho de uno",
+   "E": "alto de uno",
+   "C": "ancho del otro",
+   "B": "alto del otro"
+  },
+  "8fa0": {
+   "A": "en que canal",
+   "HL": "la partitura"
+  },
+  "99ae": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "9a15": {
+   "A": "fila del teclado",
+   "E": "bit de la tecla"
+  },
+  "78e2": {
+   "B": "cuantas losetas",
+   "D": "fila",
+   "E": "columna"
+  },
+  "74cd": {
+   "A": "sala",
+   "E": "columna de entrada"
+  },
+  "9594": {
+   "E": "sitio en el guion"
+  },
+  "8c3c": {
+   "A": "loseta",
+   "B": "alto",
+   "C": "ancho",
+   "D": "fila",
+   "E": "columna"
+  },
+  "972c": {
+   "C": "que cifra",
+   "B": "cero"
+  },
+  "8499": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "84c6": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "9a96": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "82f5": {
+   "H": "filas de mas",
+   "L": "fraccion"
+  },
+  "9e7b": {
+   "A": "orden de pintado"
+  },
+  "8f40": {
+   "HL": "canal A",
+   "DE": "canal B",
+   "BC": "canal C"
+  }
+ },
+ "deja": {
+  "780b": {
+   "HL": [
+    "la loseta del mapa",
+    "*loseta"
+   ]
+  },
+  "783a": {
+   "A": "numero al azar"
+  },
+  "7a2b": {
+   "A": "distancia en X"
+  },
+  "7a21": {
+   "A": "distancia en Y"
+  },
+  "785b": {
+   "HL": "el producto"
+  },
+  "92e5": {
+   "HL": "su Y",
+   "DE": "su X"
+  },
+  "92d9": {
+   "HL": "la Y de Goody",
+   "DE": "la X de Goody"
+  },
+  "9a96": {
+   "DE": "direccion de la VRAM"
+  },
+  "9a80": {
+   "DE": "el dibujo de la loseta"
+  },
+  "93a7": {
+   "L": "ancho para chocar",
+   "E": "alto para chocar"
+  },
+  "9594": {
+   "HL": "velocidades del guion"
+  }
+ }
+}

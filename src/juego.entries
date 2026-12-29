@@ -1,0 +1,90 @@
+0x0100  # el arranque salta aqui
+0x771B  # nadie la llama
+0x77C1  # nadie la llama
+0x7874  # nadie la llama
+0x79E3  # nadie la llama
+0x79F0  # nadie la llama
+0x7A35  # nadie la llama
+0x7B84  # nadie la llama
+0x7BD3  # rutina propia de la sala 2 (jp (hl) de 0x8F15)
+0x7C4A  # rutina del tipo 37 (tabla 0x38A0, jp (hl) de 0x8536)
+0x7CE0  # rutina propia de la sala 3 (jp (hl) de 0x8F15)
+0x7CEB  # rutina propia de la sala 2 (jp (hl) de 0x8F15)
+0x7CF6  # rutina propia de la sala 6 (jp (hl) de 0x8F15)
+0x7D01  # rutina propia de la sala 12 (jp (hl) de 0x8F15)
+0x7D0C  # rutina propia de la sala 2 (jp (hl) de 0x8F15)
+0x7D80  # rutina del tipo 38 (tabla 0x38A0, jp (hl) de 0x8536)
+0x7DBC  # rutina del tipo 30 (tabla 0x38A0, jp (hl) de 0x8536)
+0x7E38  # rutina del tipo 31 (tabla 0x38A0, jp (hl) de 0x8536)
+0x7EC6  # rutina del tipo 7 (tabla 0x38A0, jp (hl) de 0x8536)
+0x7FC4  # rutina del tipo 24 (tabla 0x38A0, jp (hl) de 0x8536)
+0x8020  # rutina del tipo 36 (tabla 0x38A0, jp (hl) de 0x8536)
+0x804C  # rutina del tipo 23 (tabla 0x38A0, jp (hl) de 0x8536)
+0x812B  # rutina del tipo 34 (tabla 0x38A0, jp (hl) de 0x8536)
+0x81BD  # rutina del tipo 33 (tabla 0x38A0, jp (hl) de 0x8536)
+0x81D7  # rutina propia de la sala 0 (jp (hl) de 0x8F15)
+0x835E  # rutina del tipo 15 (tabla 0x38A0, jp (hl) de 0x8536)
+0x8537  # rutina del tipo 29 (tabla 0x38A0, jp (hl) de 0x8536)
+0x85B3  # rutina del tipo 1 (tabla 0x38A0, jp (hl) de 0x8536)
+0x85DA  # rutina del tipo 2 (tabla 0x38A0, jp (hl) de 0x8536)
+0x85E9  # rutina del tipo 0 (tabla 0x38A0, jp (hl) de 0x8536)
+0x85EA  # rutina del tipo 27 (tabla 0x38A0, jp (hl) de 0x8536)
+0x8608  # rutina del tipo 46 (tabla 0x38A0, jp (hl) de 0x8536)
+0x8652  # rutina propia de la sala 15 (jp (hl) de 0x8F15)
+0x8675  # nadie la llama
+0x867E  # rutina propia de la sala 58 (jp (hl) de 0x8F15)
+0x8758  # rutina del tipo 11 (tabla 0x38A0, jp (hl) de 0x8536)
+0x87F0  # rutina del tipo 21 (tabla 0x38A0, jp (hl) de 0x8536)
+0x8852  # rutina propia de la sala 1 (jp (hl) de 0x8F15)
+0x893D  # rutina del tipo 28 (tabla 0x38A0, jp (hl) de 0x8536)
+0x8AB0  # rutina propia de la sala 66 (jp (hl) de 0x8F15)
+0x8B0C  # rutina propia de la sala 44 (jp (hl) de 0x8F15)
+0x8C64  # rutina propia de la sala 62 (jp (hl) de 0x8F15)
+0x8CCB  # rutina propia de la sala 63 (jp (hl) de 0x8F15)
+0x8D11  # rutina propia de la sala 39 (jp (hl) de 0x8F15)
+0x8D9D  # rutina propia de la sala 82 (jp (hl) de 0x8F15)
+0x8DA4  # rutina propia de la sala 6 (jp (hl) de 0x8F15)
+0x8DD6  # rutina propia de la sala 65 (jp (hl) de 0x8F15)
+0x918E  # orden 0 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x9198  # orden 1 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x91A9  # orden 2 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x91F0  # orden 3 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x91F9  # orden 5 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x9216  # orden 4 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x9233  # orden 6 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x923E  # orden 7 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x9251  # orden 8 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x9264  # orden 9 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x9270  # orden 10 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x9295  # orden 11 de la musica (tabla 0x8F27, jp (hl) de 0x918D)
+0x92CC  # nadie la llama
+0x92F6  # nadie la llama
+0x9300  # nadie la llama
+0x936F  # rutina de los tipos sin rutina propia (tabla 0x38A0, jp (hl) de 0x8536)
+0x93BA  # nadie la llama
+0x9412  # rutina de guion (+5, jp (hl) de 0x937D)
+0x94AA  # nadie la llama
+0x94E5  # rutina de lo que tira un guion (+5, jp (hl) de 0x937D)
+0x94EC  # rutina de lo que tira un guion (+5, jp (hl) de 0x937D)
+0x94FE  # rutina de lo que tira un guion (+5, jp (hl) de 0x937D)
+0x9519  # rutina de guion (+5, jp (hl) de 0x937D)
+0x952C  # rutina de guion (+5, jp (hl) de 0x937D)
+0x95A2  # nadie la llama
+0x95CB  # rutina de guion (+5, jp (hl) de 0x937D)
+0x966B  # nadie la llama
+0x968D  # la interrupcion: 0x9996 la pone en el gancho
+0x994E  # nadie la llama
+0x997C  # nadie la llama
+0x9A20  # nadie la llama
+0x9A96  # nadie la llama
+0x9CB4  # nadie la llama
+0x9D54  # nadie la llama
+0x9D8C  # nadie la llama
+0x9DBA  # nadie la llama
+0x9DC1  # nadie la llama
+0x9DD7  # nadie la llama
+0x9F0F  # nadie la llama
+0x9F50  # nadie la llama
+0x9F72  # nadie la llama
+0x9F98  # nadie la llama
+0xA485  # nadie la llama

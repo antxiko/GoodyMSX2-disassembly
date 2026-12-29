@@ -1,0 +1,225 @@
+# las variables del juego: direccion y que guarda
+0103 los decorados
+1baa donde empieza cada decorado
+1c36 las letras
+2426 las piezas de los decorados
+3388 las figuras
+37ee las losetas del montacargas
+37f4 las losetas de borrar el montacargas
+37fa las seis teclas
+3807 Goody anda a la derecha
+3808 Goody quieto, a la derecha
+380c Goody salta a la derecha
+380e posturas del salto a la derecha
+3811 Goody se agacha a la derecha
+3816 Goody tira a la derecha
+3817 la postura de coger impulso, a la derecha
+381b Goody cae, a la derecha
+3820 Goody muere, a la derecha
+382a Goody sube la escalera
+382f Goody se vuelve al frente, desde la derecha
+3834 Goody espera de frente, desde la derecha
+3839 Goody anda a la izquierda
+383a Goody quieto, a la izquierda
+383e Goody salta a la izquierda
+3840 posturas del salto a la izquierda
+3843 Goody se agacha a la izquierda
+3848 Goody tira a la izquierda
+3849 la postura de coger impulso, a la izquierda
+384d Goody cae, a la izquierda
+3852 Goody muere, a la izquierda
+3857 Goody se electrocuta o se ahoga
+385c Goody baja la escalera
+3861 Goody se vuelve al frente, desde la izquierda
+3866 Goody espera de frente, desde la izquierda
+386a las losetas de cada costado de Goody
+3875 la cifra de cada sala: sala, columna y fila
+38a0 la rutina de cada tipo
+38fe el tamano de cada figura, en losetas
+395c las fichas de las 85 salas
+4105 la ficha de la sala 63, un anden
+418e la ficha de la sala 68, un anden
+41df la ficha de la sala 71, un anden
+43e6 la escalera: bit 0, puesta; bit 1, Goody la pisa; bit 2, sube o baja
+43e9 la X de la escalera
+43ea la columna de la escalera
+43eb la Y de la escalera
+43ec la fila de la escalera
+43ef los dibujos de las herramientas para el marcador
+4401 las ocho herramientas al empezar
+4441 en que sala vale cada herramienta
+4452 los ocho obstaculos al empezar
+4482 donde se levanta Goody en cada sala
+4492 las jarras: sala, si queda, columna y fila
+44c1 las bolsas de dinero, dos antes
+44c3 las bolsas de dinero: sala, si queda, columna y fila
+44e9 salas con el sitio de entrada a la derecha
+44f3 los topes de los montacargas, uno antes
+453b los cubos de basura: sala, fila y columna
+4557 donde sale el helicoptero: sala y sitio
+4588 donde sale el gorila: sala y sitio
+45a1 donde sale el del gorro blanco: sala y sitio
+45be donde sale la rubia: sala y sitio
+45cf donde sale el policia: sala y sitio
+45e4 posturas de andar de los tres que persiguen
+45e8 posturas de andar del gorila
+45ec las losetas de una puerta abierta del tren
+45fc las letras y dibujos del marcador
+6ccb el paseo del titulo, un tramo antes
+6cce el paseo del titulo: posturas y velocidad
+6d95 la pila del arranque
+8f27 las rutinas de las ordenes de musica
+8f3f una envolvente que no hace nada
+965a el silencio
+978c el texto de las teclas
+980d el texto de la caja vacia
+98b5 el texto CUIDADO NO FUNCIONA
+98cc el texto del Poli Rodriguez
+a4a8 las teclas del truco
+a4cf el efecto de saltar con carrerilla
+a4df el efecto de dar a alguien
+a525 el efecto de los pasos
+a53e el efecto de recoger
+a54a el efecto de la bomba al soltarla
+a55d el efecto de la bomba en el suelo
+a583 el efecto del helicoptero
+a594 el efecto de la tapa del cubo
+a59c el sonido que haga falta
+a5d5 el efecto de la explosion
+a5e9 el efecto de saltar en el sitio
+ab15 la musica de morir
+ab27 la alarma
+ab8b el mapa de losetas de la pantalla
+ab8c el mapa de losetas de la pantalla
+ad1b la fila 10 del mapa
+ad41 el final de la fila 10
+ad42 el final de la fila 10
+ae5b la fila 18 del mapa
+ae5c la fila 18 del mapa, una despues
+ae62 la fila 18 del mapa, desde el agua
+ae63 la fila 18 del mapa, desde el agua
+ae7b el final del agua en la fila 18
+ae82 el final de la fila 18
+ae83 el final del mapa visible
+aeab la primera herramienta que lleva
+aeac la segunda herramienta que lleva
+aead la tercera herramienta que lleva
+aeae la herramienta que tiene a mano
+aeaf que no le para: bit 3, nada le para ni le mata; bit 5, las paredes no le paran
+aeb0 la combinacion de la caja
+aebd el mando: arriba, abajo, izquierda, derecha y disparo
+aebe el mando de la vuelta anterior
+aebf interrupciones que lleva el segundo
+aec0 1 se juega, 0 grabacion, 0xFF grabacion acabada
+aec3 si ha pasado un segundo: bit 6
+aec4 las vidas
+aec5 el decorado de la sala
+aec6 la sala
+aec7 un aviso de la musica que nadie mira
+aec9 fichas que quedan por mover
+aecb la sala donde esta la escalera
+aecd segundos para gastar energia
+aece la energia, de 0 a 22
+aecf como esta el jugador
+aed0 la fuerza del ladrillo, de 0 a 60
+aed3 el dinero, en centenares
+aed4 lo que puede hacer Goody: bit 0, Goody no manda; bit 3, puede usar herramientas; bit 7, le llevan
+aed6 los datos que se borran en cada sala
+aed7 avisos de la sala: bit 4, obstaculo pintado; 5, ya ha entrado; 6, letrero puesto
+aed8 loseta de la cifra, si ya esta pintada
+aed9 columna del montacargas
+aeda fila del montacargas
+aedb la loseta que pisa Goody
+aede el boton de la escalera: esta vuelta y la anterior
+aedf columna del tablon corredizo, con el sentido en el bit 7
+aee0 vueltas que faltan para mover el montacargas o el tablon
+aee1 cuantos disparos hay en el aire
+aee2 cuanto lleva parado
+aee3 por donde iba en la lista de fichas
+aee5 por donde va en la lista de las que se repintan juntas
+aee7 las fichas que se repintan juntas
+aeff la esquina que tenia la figura, en puntos
+af01 lo que media la figura
+af03 cuantas fichas se repintan juntas
+af04 borde izquierdo del rectangulo que se repinta
+af05 borde derecho del rectangulo que se repinta
+af06 borde de arriba del rectangulo que se repinta
+af07 borde de abajo del rectangulo que se repinta
+af08 si el rectangulo ha crecido
+af09 la esquina del rectangulo: X y Y
+af0b ancho del rectangulo que se repinta
+af0c alto del rectangulo que se repinta
+af0d donde se monta, fuera de la pantalla: X
+af0e donde se monta, fuera de la pantalla: Y
+af0f la columna y la fila de la primera loseta
+af11 cuantas losetas coge a lo ancho y a lo alto
+af13 los puntos que sobran de la primera loseta
+af15 los avisos de pintar que tenia
+af16 dato de paso 1
+af18 dato de paso 2
+af19 la velocidad de subida
+af1a dato de paso 3
+af27 la semilla del azar
+af2d dato de paso 4
+af31 fila y columna del cursor
+af32 la fila del cursor
+af39 por donde va en la lista
+af3b ancho de la figura
+af3d alto de la figura
+af3e alto de la figura, en losetas
+af3f las rutinas propias de la sala
+af41 por donde va el paseo del titulo
+af45 la ficha de la sala
+af47 la ficha del jugador
+af48 avisos de pintar del jugador
+af49 la cuenta del jugador
+af4a donde estaba el jugador
+af52 la X del jugador
+af53 la columna del jugador
+af54 la Y del jugador
+af55 la fila del jugador
+af57 el dibujo del jugador
+af58 avisos de choque del jugador
+af5a el sentido del jugador
+af6b avisos de borde del jugador
+af6e la ficha del ladrillo que tira
+af6f las fichas, menos la del jugador
+af95 la primera ficha libre
+b11a la marca que acaba la lista de fichas
+b11b un 0xFF que se escribe y no se lee
+b11d las doce cifras marcadas en la caja
+b12b la rueda que senala la mano, o 0xFF
+b12c la ultima loseta pisada
+b12d el tipo que se busca
+b12e cuadros para mover el agua
+b12f la herramienta que senala la mano, o 0xFF
+b130 columna y fila del cubo de basura
+b132 como va el montacargas: bit 6, en marcha; bit 7, sube
+b133 topes del montacargas de la sala
+b135 cuantas fichas hay en la lista
+b136 la lista de fichas
+b158 las cifras de un numero
+b15e por donde entro el jugador
+b169 el primer canal, el que suena por el C
+b182 el segundo canal, el que suena por el B
+b19b el tercer canal, el que suena por el A
+b1b4 periodo del ruido, con el bit 7 si ha cambiado
+b1b5 la mezcla del PSG: registro 7
+b1b6 que canal se esta tocando
+b1cb la pila del primer canal
+b1d5 la pila del segundo canal
+b1df la pila del tercer canal
+b1e9 lo que tapa la escalera
+b202 si se acaba de repintar la sala entera
+b203 las ocho herramientas, 8 bytes cada una
+b244 los ocho obstaculos, 6 bytes cada uno
+b25d si sigue cerrado el calabozo
+b276 el mapa anterior
+b277 el mapa anterior, una despues
+b406 el tren, guardado
+b596 el tren, guardado
+b5be el tren, guardado
+f3eb el color del borde
+faf5 la pagina en la que se dibuja
+fd9f el gancho de la interrupcion
+fda0 el gancho de la interrupcion

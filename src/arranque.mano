@@ -1,0 +1,118 @@
+# El sector 0: la ROM del disco lo pone en 0xC000 y salta a 0xC01E
+L 0xC01E arranque Pone SCREEN 8, trae la memoria de video y el programa, y salta a 0x0100
+L 0xC050 trae_el_programa Doce trozos de 4 KB, de los sectores 257 en adelante a 0x0100
+L 0xC082 trae_la_pantalla Los sectores 1 a 256, a la memoria de video entera
+L 0xC0DE quita_los_sprites 0xAA en el registro 8 del VDP
+L 0xC0E9 llama_a_la_subrom Salta a la rutina IX de la SUB-ROM
+L 0xC0F0 llama_a_la_bios Salta a la rutina IX de la BIOS
+D 0xC000 0xC01E cabecera El salto, el nombre del fabricante, OPERA SA, y las medidas del disco: 720 sectores, una cara
+D 0xC0F7 0xC0F9 destino Donde va el trozo siguiente del programa
+D 0xC0F9 0xC200 restos_del_msxdos Un trozo de COMMAND.COM, del MSX-DOS, que estaba en la memoria al grabar
+C 0xc01e la ROM del disco entra dos veces: la primera, sin acarreo, no hace nada
+C 0xc01f la pila, por encima del buffer
+C 0xc022 SCREEN 8: un byte por punto, 256 colores
+C 0xc024 CHGMOD de la SUB-ROM
+C 0xc028 cambia de pantalla
+C 0xc02b sin sprites
+C 0xc02e DISSCR de la BIOS
+C 0xc032 apaga la pantalla mientras carga
+C 0xc035 el color del borde
+C 0xc037 lo guarda en BDRCLR
+C 0xc03a CHGCLR de la SUB-ROM
+C 0xc03e pone los colores
+C 0xc041 la ROM del disco, en la pagina 1
+C 0xc044 desde el primer sector
+C 0xc045 la memoria de video
+C 0xc048 el primer trozo
+C 0xc049 el programa empieza en 0x0100
+C 0xc04c lo apunta
+C 0xc050 el trozo, dos veces: la primera para leer
+C 0xc051 la segunda, para saber si es el ultimo
+C 0xc052 la ROM del disco, en la pagina 1
+C 0xc055 que trozo es
+C 0xc056 el sector 0 es este
+C 0xc057 byte bajo del sector
+C 0xc058 sin acarreo: leer
+C 0xc059 256 mas: detras de la memoria de video
+C 0xc05b ocho sectores, 4 KB
+C 0xc05d al buffer
+C 0xc060 una cara, nueve sectores por pista
+C 0xc062 DSKIO: lee ocho sectores
+C 0xc065 la RAM, otra vez en la pagina 1
+C 0xc068 del buffer
+C 0xc06b a su sitio
+C 0xc06f 4 KB
+C 0xc072 en el ultimo trozo la copia llega hasta esta misma instruccion y la cambia: la copia se corta aqui y el programa sigue
+C 0xc074 donde va el siguiente
+C 0xc078 que trozo era
+C 0xc079 el duodecimo es el ultimo
+C 0xc07b al juego
+C 0xc07e ocho sectores mas
+C 0xc080 el trozo siguiente
+C 0xc082 el primer trozo
+C 0xc083 lo guarda
+C 0xc084 el sector 0 es el de arranque
+C 0xc085 byte bajo del sector
+C 0xc086 leer
+C 0xc087 sectores 1 a 256
+C 0xc088 ocho sectores
+C 0xc08a al buffer
+C 0xc08d una cara, nueve sectores
+C 0xc08f DSKIO: lee ocho sectores
+C 0xc092 que trozo es
+C 0xc093 lo guarda otra vez
+C 0xc094 byte bajo
+C 0xc095 DE, el trozo
+C 0xc097 por dos: de sectores a paginas de 256
+C 0xc099 y su acarreo
+C 0xc09b A a cero
+C 0xc09c que nadie toque el VDP entre medias
+C 0xc09d 256 bytes por vuelta
+C 0xc09e el buffer
+C 0xc0a1 el byte bajo de la direccion
+C 0xc0a2 la direccion
+C 0xc0a3 por cuatro
+C 0xc0a5 por cuatro
+C 0xc0a7 por cuatro
+C 0xc0a9 por cuatro
+C 0xc0ab los bits 14 a 16
+C 0xc0ac solo tres
+C 0xc0ae al VDP
+C 0xc0b0 registro 14
+C 0xc0b2 donde empieza la memoria de video
+C 0xc0b4 la direccion
+C 0xc0b5 el byte bajo
+C 0xc0b6 byte bajo de la direccion
+C 0xc0b8 byte alto
+C 0xc0b9 los bits 8 a 13
+C 0xc0bb escribir
+C 0xc0bd al VDP
+C 0xc0bf el puerto de datos
+C 0xc0c1 16 veces 256 bytes: 4 KB
+C 0xc0c3 256 bytes a la memoria de video
+C 0xc0c5 una vuelta menos
+C 0xc0c6 hasta los 4 KB
+C 0xc0c8 ya se puede
+C 0xc0c9 que trozo era
+C 0xc0ca ocho sectores mas
+C 0xc0cc la mitad: la primera pagina ya esta entera
+C 0xc0ce no: sigue
+C 0xc0d0 lo guarda
+C 0xc0d1 A a cero
+C 0xc0d2 ENASCR de la BIOS
+C 0xc0d6 enciende la pantalla: se ve el dibujo mientras carga lo demas
+C 0xc0d9 que trozo era
+C 0xc0da ha dado la vuelta: 256 sectores?
+C 0xc0db no: otro trozo
+C 0xc0dd la memoria de video, llena
+C 0xc0de que nadie toque el VDP entre medias
+C 0xc0df sprites fuera y colores solidos
+C 0xc0e1 al VDP
+C 0xc0e3 registro 8
+C 0xc0e5 se lo dice
+C 0xc0e7 ya puede entrar la interrupcion
+C 0xc0e8 hecho
+C 0xc0e9 la ranura de la SUB-ROM
+C 0xc0ed CALSLT
+C 0xc0f0 la ranura de la BIOS
+C 0xc0f4 CALSLT

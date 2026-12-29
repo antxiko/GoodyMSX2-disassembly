@@ -1,0 +1,2252 @@
+L 0x6B7C arranque Borra la memoria de trabajo, pinta el marcador y pone la interrupcion
+L 0x6BB4 a_empezar El titulo y la partida: aqui se vuelve al acabar
+L 0x6C1E quince_vidas Quince vidas
+L 0x6C26 reinicia_fichas Borra las fichas y los puntos
+L 0x6C2F lista_del_jugador En la lista de fichas solo queda el jugador
+L 0x6C44 sin_nada Sin herramientas, sin dinero y con la energia llena
+L 0x6C5D energia_y_dinero Sin mas herramientas, energia llena y dinero a cero
+L 0x6C6F objetos_en_su_sitio Todo vuelve a donde estaba: herramientas, obstaculos, jarras, bolsas y cifras
+L 0x6C9B repone_listas Las jarras y las bolsas, otra vez en sus salas
+L 0x6CA4 repone_lista Marca que quedan todos los objetos de la lista HL
+L 0x6CB2 borra_estado Las variables de la sala, a cero
+L 0x6CC0 sala_nueva Borra lo que solo vale para una sala
+L 0x6CDB paseo_titulo El paseo de Goody por el titulo, hasta que se pulsa el espacio
+L 0x6D1B paso_del_paseo El tramo siguiente del paseo del titulo
+L 0x6D68 entra_en_el_paseo Pone por la derecha al que toca del paseo del titulo
+L 0x6D78 anda_en_el_paseo Mueve a los del tipo A hacia la izquierda, hasta que salen
+L 0x6D97 empieza_partida La primera sala y la vuelta principal
+L 0x6D9A vuelta La vuelta principal
+L 0x6DC9 mueve_a_goody Lee el mando y mueve a Goody
+L 0x6E8B boton_de_antes Pasa a la vuelta anterior el boton de la escalera
+L 0x6E92 se_cae Goody cae si no pisa suelo
+L 0x6EE1 pose_salto La postura del salto
+L 0x6EF9 cae_al_agua Le han dado o ha caido al agua: musica de morir, y una vida menos
+L 0x6F36 anda_derecha Un paso a la derecha; sube solo un escalon
+L 0x6FA6 anda_izquierda Un paso a la izquierda; sube solo un escalon
+L 0x700F sigue_el_salto Un paso del salto que ya ha empezado
+L 0x701D salta El salto: gasta la carrerilla
+L 0x7081 tira_ladrillo Acaba de tirar el ladrillo
+L 0x70AB empieza_salto Arriba: salta, a lo largo si lleva carrerilla
+L 0x7110 se_agacha Abajo, sin escalera
+L 0x711C se_agacha_ya La postura de agacharse
+L 0x712E quieto Sin mando: Goody espera, y al cabo de un rato mira al frente
+L 0x71A0 lee_postura De la tabla HL: ritmo, primera postura, ultima y velocidades
+L 0x71B5 pierde_vida Una vida menos y a la entrada de la sala; sin vidas, al titulo
+L 0x71F9 le_han_dado Goody muerto: cae hasta el suelo y hace las posturas de morir
+L 0x7226 coge_fuerza Con el disparo apretado sube la fuerza del ladrillo
+L 0x7251 suelta_ladrillo Al soltar el disparo tira el ladrillo
+L 0x7272 mira_suelo Bordes de la pantalla y suelo bajo los pies
+L 0x72C2 mira_loseta Que loseta hay en B y C, y si es suelo
+L 0x72C5 es_suelo Si la loseta HL es pared, marca que pisa suelo
+L 0x72D0 tamano_ficha El ancho y el alto de la figura, de la tabla 0x38FE
+L 0x72F1 mira_bordes Los cuatro bordes de la pantalla
+L 0x7333 marca_borde Pone el bit del borde que toca
+L 0x733D borde_arriba Bit 7: toca el borde de arriba
+L 0x7342 borde_izquierdo Bit 4: toca el de la izquierda
+L 0x7347 borde_abajo Bit 6: toca el de abajo
+L 0x734D mira_paredes Bits 4 y 5: pared a la izquierda y a la derecha
+L 0x73B9 iguala_ritmo Espera mas cuantas menos fichas hay, para ir siempre igual
+L 0x73CA carga_sala Todo a cero y la sala nueva
+L 0x73F9 crea_ladrillo El ladrillo sale con la fuerza que se ha cogido
+L 0x742C cambia_de_sala Si Goody toca un borde, entra en la sala de ese lado
+L 0x74CD pasa_sala Entra en la sala A
+L 0x74EF limpia_y_monta Borra las demas fichas y monta la sala
+L 0x74FF mira_derecha Z si va hacia la derecha
+L 0x7504 mira_izquierda No Z si va hacia la izquierda
+L 0x7520 pon_escalera Pone la escalera donde esta Goody
+L 0x7588 quita_escalera Recoge la escalera
+L 0x75A4 escalera_al_entrar Vuelve a poner la escalera si estaba en esta sala
+L 0x75B8 saca_herramientas Pone las herramientas que estan en esta sala
+L 0x75D9 sube_por_escalera Sube y baja por la escalera
+L 0x7656 pinta_escalera Guarda lo que tapa y pone diez filas de escalera
+L 0x76C3 tapa_pared Acarreo si la escalera no taparia ninguna pared
+L 0x76D8 repone_escalera Vuelve a poner lo que tapaba la escalera
+L 0x771A nada Un ret: aqui sonaba algo al poner y quitar la escalera, o iba a sonar
+L 0x771B suelto_771B Codigo que nadie llama: marca como nueva la segunda ficha de la lista
+L 0x772C trampa_a_salvo RETURN y abajo a la vez: nada mata, no hay paredes, y 800 pesetas
+L 0x7740 quita_la_trampa RETURN e izquierda a la vez: todo vuelve a matar
+L 0x7751 siembra_combinacion La combinacion, con una semilla distinta cada vez
+L 0x7756 echa_combinacion Trece cifras al azar para la caja; se usan doce
+L 0x77A5 cifra_al_azar Una cifra de 0 a 9
+L 0x77AF anima_una Postura siguiente, de C a B, cada E pasos; con acarreo al cambiar
+L 0x77C1 suelto_77C1 Codigo que nadie llama: otra forma de animar, que suma C a la postura
+L 0x780B dir_mapa HL, la loseta de la columna C y la fila B
+L 0x781E pausa_y_abandono STOP para la partida hasta volver a pulsarlo; BS la abandona
+L 0x783A azar Un numero al azar en A
+L 0x785B multiplica HL = A x DE
+L 0x786E espera_bc Cuenta BC hasta cero
+L 0x7874 suelto_7874 Codigo que nadie llama: multiplica por 16
+L 0x787B recuadro_negro Un recuadro de E columnas y D filas
+L 0x7895 escribe Escribe el texto HL: un 0 lleva detras fila y columna; 0xFF acaba
+L 0x78B9 pon_letra Escribe una letra y avanza el cursor
+L 0x78E2 pinta_fila B losetas seguidas, de HL
+L 0x78F1 fija_sitio La posicion nueva pasa a ser la anterior
+L 0x7901 vuelve_atras La posicion anterior vuelve a ser la nueva
+L 0x7912 ficha_de_sala Llena una ficha con los nueve bytes de la sala
+L 0x795B ficha_con_datos Llena una ficha: B, tipo; C, postura; DE, X; HL, Y; A, velocidad
+L 0x7979 borra_ficha Una ficha a cero, viva y recien entrada
+L 0x7991 busca_hueco Una ficha libre de las diez de los demas, y a la lista; acarreo si no hay, o si Goody pisa el pedestal
+L 0x799A busca_hueco_todas Una ficha libre de las A que hay
+L 0x79BC guarda_entrada Guarda por donde entro el jugador, para volver si muere
+L 0x79E3 suelto_79E3 Codigo que nadie llama: vuelve a la entrada con la copia de cinco bytes mas alla
+L 0x79F0 suelto_79F0 Codigo que nadie llama: guarda la entrada cinco bytes mas alla, y la sala
+L 0x7A00 vuelve_a_la_entrada Pone al jugador donde entro
+L 0x7A21 distancia_y Filas hasta el jugador; acarreo segun el lado
+L 0x7A2B distancia_x Columnas hasta el jugador; acarreo segun el lado
+L 0x7A35 suelto_7A35 Codigo que nadie llama: mirar si algo toca a Goody dos filas mas abajo
+L 0x7A56 toca_jugador Acarreo si la ficha toca al jugador
+L 0x7A87 toca_de_pie El jugador de pie: 26 puntos de alto y 16 de ancho
+L 0x7A8E toca_ladrillo Acarreo si a la ficha le da el ladrillo de Goody
+L 0x7AB8 se_tocan Acarreo si se cortan los dos rectangulos
+L 0x7B04 busca_tipo IY, la primera ficha del tipo A; acarreo si no hay
+L 0x7B26 busca_marca IY, la ficha que lleva A en +0x12
+L 0x7B54 busca_rotulo IY, el rotulo que lleva C en la cuenta de su objeto
+L 0x7B84 busca_objeto IY, la ficha que lleva A en +0x12: quien ha tirado esto
+L 0x7BA6 mata_jugador El jugador muere
+L 0x7BD3 rata_del_cubo A veces sale una rata del cubo de basura
+L 0x7C25 pinta_tapa Pinta la tapa del cubo de basura, abierta o cerrada
+L 0x7C4A t_rata La rata: salta del cubo y corre hacia Goody
+L 0x7CE0 sale_policia A veces entra un policia en la sala
+L 0x7CEB sale_ladron A veces entra el del gorro blanco
+L 0x7CF6 sale_rubia A veces entra la rubia
+L 0x7D01 sale_gorila A veces entra el gorila
+L 0x7D0C sale_helicoptero A veces entra el helicoptero
+L 0x7D2D aparece Crea al que toca, si en esta sala puede aparecer
+L 0x7D80 t_policia El policia: si coge a Goody se lo lleva, y una vida menos
+L 0x7DBC t_ladron El del gorro blanco: le quita el dinero a Goody y lo tira
+L 0x7E38 t_rubia La rubia: arrastra a Goody y le quita energia
+L 0x7EC6 t_gorila El gorila: coge a Goody y lo lleva a cuestas
+L 0x7EFE paseante Lo que comparten los cuatro: pasear hacia Goody y mirar si lo tocan
+L 0x7FC4 t_camara La camara: gira y dispara
+L 0x8020 t_disparo El disparo de la camara
+L 0x804C t_helicoptero El helicoptero: va y viene, y suelta bombas
+L 0x80E2 sube_y_baja El balanceo del helicoptero
+L 0x8109 suelta_bomba El helicoptero suelta una bomba
+L 0x812B t_bomba La bomba: cae y corre por el suelo hasta que da en algo
+L 0x81BD t_explosion La explosion: mata si toca
+L 0x81D7 montacargas Sube y baja el montacargas de la sala; abajo, encima de el, lo para
+L 0x82C5 pinta_cable Lo que queda donde estaba el montacargas
+L 0x82CF pinta_montacargas Las losetas del montacargas
+L 0x82D7 pinta_montacargas_iy Cinco losetas seguidas, de la lista IY
+L 0x82EC cabe_arriba Acarreo si encima de Goody hay pared
+L 0x82F2 cabe_abajo Acarreo si debajo de Goody hay pared
+L 0x8316 pilla_subiendo Acarreo si el montacargas da a Goody al subir
+L 0x831E pilla_bajando Acarreo si el montacargas da a Goody al bajar
+L 0x832B corta_filas Acarreo si H y L cortan las filas de Goody
+L 0x8335 corta_montacargas Acarreo si el montacargas corta las columnas de Goody
+L 0x833C corta_columnas Acarreo si H y L cortan las columnas de Goody
+L 0x8349 escalera_debajo Z si debajo del montacargas hay una escalera
+L 0x835E t_pez El pez: salta del agua y vuelve a caer
+L 0x83F4 llega_el_tren El tren entra en la estacion y abre las puertas
+L 0x8410 se_va_el_tren Cierra las puertas y se va
+L 0x8442 corre_tren_entra Corre una columna las nueve filas del tren, con el andador vacio
+L 0x845B corre_tren_sale Trae una columna del tren guardado
+L 0x8478 guarda_tren Guarda las filas del tren
+L 0x8484 aparta_tren Aparta el tren entero antes de correrlo
+L 0x8490 abre_puertas Las dos puertas del tren, abiertas
+L 0x8499 abre_puerta Una puerta abierta: 4 x 4 losetas
+L 0x84BD cierra_puertas Las dos puertas del tren, cerradas
+L 0x84C6 cierra_puerta Una puerta cerrada: 4 x 4 losetas
+L 0x84E2 mueve_fichas Llama a la rutina de cada ficha de la lista
+L 0x8536 salta_hl jp (hl)
+L 0x8537 t_gota La gota: cae cada vez mas deprisa y estalla en el suelo
+L 0x85B3 t_ladrillo El ladrillo que tira Goody
+L 0x85DA t_polvo Dura lo que duran sus posturas
+L 0x85EA t_salpicadura Mata si toca y dura lo que duran sus posturas
+L 0x8608 toca_la_escalera Pone el bit 1 si Goody esta en la escalera
+L 0x862F cerca_de_la_escalera Acarreo si Goody esta en las columnas y las filas de la escalera
+L 0x8652 agua_mortal Si pisa el agua, Goody cae
+L 0x8675 marca_la_caida Pone el bit 0 de choque, salvo si llega con acarreo
+L 0x867E tablon_corredizo El tablon de la sala 58: una punta crece y la otra se come
+L 0x86E0 tablon_al_entrar Once losetas de tablon al entrar
+L 0x86F9 ajusta_entrada En algunas salas corrige la fila por la que se entra
+L 0x8758 t_bolsa La bolsa: cien pesetas mas
+L 0x8777 pinta_dinero Escribe el dinero en el marcador
+L 0x8789 gasta_objeto Apunta que el de esta sala ya no esta
+L 0x879D saca_bolsa Pone la bolsa de dinero de la sala, si queda
+L 0x87A4 saca_jarra Pone la jarra de la sala, si queda
+L 0x87A9 saca_objeto Busca la sala en la lista HL y pone el objeto
+L 0x87E1 pinta_vidas Escribe las vidas
+L 0x87F0 t_jarra La jarra: llena la energia
+L 0x8810 gasta_energia Cada ocho segundos, un punto menos; sin energia, una vida
+L 0x883A tapa_cifras Todas las cifras de la caja, sin encontrar
+L 0x8852 cifra_de_la_sala La cifra de la caja que hay en la sala: tocarla la descubre
+L 0x889D busca_cifra La cifra que toca a esta sala
+L 0x88B7 pinta_cifra_suelo La loseta de la cifra sin coger
+L 0x88C8 tienda Coge o cambia una herramienta en la tienda
+L 0x88F7 ya_vendida Z si esa herramienta ya no esta en la tienda
+L 0x8905 borra_llevadas Quita de la sala las cuatro que se llevan
+L 0x891A borra_llevada Quita de la sala la herramienta L
+L 0x893D mano La mano que elige, en la tienda y en la caja
+L 0x89BE mira_mostrador Que herramienta senala la mano
+L 0x89EC mira_rueda Que rueda de la caja senala la mano
+L 0x89FF rueda_de_la_caja Sube o baja la cifra de la caja
+L 0x8A54 comprueba_combinacion Acarreo si la combinacion no es la buena
+L 0x8A6C mete_herramienta Mete A la primera y corre las demas; si llevaba cuatro, devuelve la ultima
+L 0x8A97 devuelve A la tienda otra vez
+L 0x8AB0 gira_herramientas Pasa a la herramienta siguiente
+L 0x8B0C usa_herramienta Usa la herramienta que toca, si vale en esta sala
+L 0x8B9E salta_la_alarma Suena la alarma y a la comisaria
+L 0x8BCF obstaculo_sala Si el obstaculo de la sala ya esta abierto, lo quita
+L 0x8BE8 dir_obstaculo HL, el obstaculo de la herramienta que tiene a mano
+L 0x8BF7 abre_obstaculo La herramienta abre su obstaculo
+L 0x8BFE llena_obstaculo Llena de la loseta A el hueco del obstaculo
+L 0x8C3C rellena Rellena un rectangulo con la loseta A
+L 0x8C53 vale_aqui Acarreo si la herramienta no es la de esta sala
+L 0x8C64 pon_letreros Los rotulos de la estacion, segun la sala
+L 0x8C88 pon_letrero Los dos rotulos del anden, en la ficha de su sala
+L 0x8C8F cambia_rotulos El tren va a la otra estacion: cambia los rotulos
+L 0x8CBC rotulo_siguiente La estacion de al lado, segun por donde se entro
+L 0x8CCB andador_tren La sala del tren: sube, viaja y baja
+L 0x8D11 agua_del_estanque El agua corre y arrastra a Goody
+L 0x8D9D fuerza_izquierda Detenido: el mando solo dice izquierda
+L 0x8DA4 tras_las_columnas En la mansion, abajo, las columnas no le paran
+L 0x8DD6 calabozo Detenido: sin dinero, y sin herramientas se acaba la partida
+L 0x8E1B monta_decorado Monta el decorado de la sala con sus piezas
+L 0x8E8A borra_mapa El mapa de losetas a cero
+L 0x8E98 crea_gente Crea los personajes de la sala que no se hayan recogido
+L 0x8EF9 rutinas_sala Ejecuta las rutinas propias de la sala
+L 0x8F15 rutina_iy Salta a la que apunta IY
+L 0x8F1C pon_loseta Escribe la loseta A en el mapa
+L 0x8F40 pon_musica HL, DE y BC, las tres partituras
+L 0x8F6E pon_efecto Efecto en el canal que este libre
+L 0x8F84 canal_libre Z si el canal A, 0, 1 o 2, no esta sonando
+L 0x8FA0 pon_canal La partitura HL en el canal A: 0, 1 o 2
+L 0x8FF4 toca Un paso de los tres canales y sus registros del PSG
+L 0x901B manda_al_psg Los volumenes, los periodos, la mezcla y el ruido, a los registros del PSG
+L 0x90AE paso_canal Un paso de un canal: dura la nota o lee la orden siguiente
+L 0x90E4 envolvente_volumen Suma al volumen el dato siguiente; 0x80 repite y 0x81 acaba
+L 0x912A envolvente_tono Lo mismo con el periodo
+L 0x917B lee_orden Ejecuta la orden siguiente de la partitura
+L 0x918E mus_fin Orden 0: fin
+L 0x9198 mus_llama Orden 2: llama a otra partitura
+L 0x91A9 mus_nota Orden 4: nota, con su periodo y lo que dura
+L 0x91F0 mus_volumen Orden 6: volumen
+L 0x91F9 mus_sin_ruido Orden 10: quita el ruido del canal
+L 0x9216 mus_ruido Orden 8: pone el ruido en el canal
+L 0x9233 mus_periodo_ruido Orden 12: periodo del ruido
+L 0x923E mus_env_volumen Orden 14: envolvente de volumen
+L 0x9251 mus_env_tono Orden 16: envolvente de tono
+L 0x9264 mus_salta Orden 18: sigue en otra direccion
+L 0x9270 mus_vuelve Orden 20: vuelve de la llamada
+L 0x9295 mus_registro Orden 22: escribe un registro del PSG
+L 0x92AA mete_vuelta Guarda DE en la pila del canal
+L 0x92BB saca_vuelta Saca DE de la pila del canal
+L 0x92CC suelto_92CC Codigo que nadie llama: guarda DE y HL en la posicion de la ficha
+L 0x92D9 sitio_jugador DE y HL, la posicion del jugador
+L 0x92E5 lee_sitio DE y HL, la X y la Y de la ficha; Z si mira a la derecha
+L 0x92F6 suelto_92F6 Codigo que nadie llama: mas velocidad hacia la derecha
+L 0x9300 suelto_9300 Codigo que nadie llama: mas velocidad hacia la izquierda
+L 0x930A cae_mas Mas velocidad hacia abajo
+L 0x9314 sube_mas Mas velocidad hacia arriba
+L 0x931E avanza_doble Avanza, y otra vez en X
+L 0x9335 avanza_triple Avanza, y dos veces mas en X
+L 0x9340 avanza Suma las dos velocidades a la posicion
+L 0x9367 con_signo BC, C con su signo
+L 0x936F rut_guion Los demas tipos: la rutina de su guion (+5)
+L 0x937E anima_guion Se anima con lo que dice su guion
+L 0x9394 anima_guion_2 Se anima con las otras posturas de su guion
+L 0x93A1 toca_por_guion Toca al jugador, con el tamano de su guion
+L 0x93A7 tamano_guion L y E, el tamano
+L 0x93BA suelto_93BA Codigo que nadie llama: IY, los tramos del guion mas la cuenta de la ficha
+L 0x93D1 dado_por_guion Acarreo si le da el ladrillo, con el tamano de su guion
+L 0x93D7 si_le_dan_puntos Si le han dado, da sus puntos
+L 0x93E6 apunta_x Velocidad en X hacia el jugador
+L 0x93F9 apunta_y Velocidad en Y hacia el jugador
+L 0x940B por_tres E = A x 3
+L 0x9412 g_apunta Tirador que apunta siempre
+L 0x9493 pon_guion Los dos punteros del guion que hay en IY+2
+L 0x94AA cae_y_choca Lo tirado: mata si toca, y cae cada vez mas deprisa hasta dar en algo
+L 0x94CE se_acaba_lo_tirado Lo borra, y resta uno de lo que tiene en el aire quien lo tiro
+L 0x94E5 p_vuela Lo que tira un personaje: vuela hasta que da en algo
+L 0x94EC p_cae Lo mismo, pero al dar en algo se vuelve salpicadura
+L 0x94FE p_espera Se queda quieto y sale volando cuando dice el azar
+L 0x9519 p_marea Proyectil que cae y marea
+L 0x9594 lee_del_guion HL, los dos bytes del guion en el sitio E
+L 0x95A2 vuela Mata si toca; si no, avanza tres veces y corrige la caida
+L 0x95AC sigue_volando Se anima, avanza y corrige la caida; no Z si da en un borde
+L 0x95CB g_murcielago Va hacia el jugador y se vuelve al chocar
+L 0x9614 mira_lados Pared a la izquierda y a la derecha, a todo lo alto de la figura
+L 0x964A mira_columna Acarreo si hay pared en las B filas de esa columna
+L 0x965C enciende_musica Todo en silencio y sin avisos pendientes
+L 0x966B suelto_966B Codigo que nadie llama: calla y borra el aviso de segundo
+L 0x9675 calla Los tres canales, en silencio
+L 0x9681 musica_presentacion La musica de la presentacion, en los tres canales
+L 0x968D interrupcion Cuenta segundos y toca; detras queda el gancho de antes
+L 0x96A9 a_decimal HL en cinco cifras, en 0xB158
+L 0x96F3 escribe_numero Escribe HL con A cifras
+L 0x971F pinta_marcador Las herramientas, la energia y el dinero
+L 0x972C pinta_cifra Descubre una cifra de la caja en el marcador
+L 0x973C borra_combinacion Tapa las cifras de la caja que se han encontrado
+L 0x974C fin_detenido Detenido sin nada: el Poli Rodriguez te debe un ascenso
+L 0x975D fin_caja Abre la caja fuerte: Opera se ha quedado sin dinero
+L 0x976C espera_y_titulo Espera el espacio y vuelve al titulo
+L 0x9780 no_funciona CUIDADO NO FUNCIONA
+L 0x9786 teclas_del_titulo Escribe las teclas en el titulo
+L 0x994E suelto_994E Codigo que nadie llama: pone la pantalla y la interrupcion
+L 0x9954 suelto_9954 Codigo que nadie llama: SCREEN 8, sin sprites, como hace el sector de arranque
+L 0x997C suelto_997C Codigo que nadie llama: 32 columnas de losetas, de 0xB276 a la VRAM
+L 0x9996 pon_interrupcion Guarda el gancho 0xFD9F y pone el del juego
+L 0x99AE pon_psg Escribe C en el registro A del PSG
+L 0x99B6 lee_mando 0xAEBD: los dos mandos, el cursor y las teclas de 0x37FA
+L 0x99D7 teclas_de_lista Mira las teclas de la lista HL
+L 0x99F5 suma_direccion Anade la direccion A del mando
+L 0x9A04 suma_disparo Anade el disparo
+L 0x9A15 mira_tecla Fila A del teclado, teclas E: no Z si alguna esta apretada
+L 0x9A20 suelto_9A20 Codigo que nadie llama: una tecla del BASIC, o cero si no hay
+L 0x9A33 palanca La direccion de la palanca A: 0, el cursor
+L 0x9A3A boton El disparo A: 0, el espacio
+L 0x9A41 tecla_abandona Fila 7, bit 5: BS
+L 0x9A47 tecla_pausa Fila 7, bit 4: STOP
+L 0x9A4E tecla_espacio Fila 8, el espacio
+L 0x9A55 vuelca_letra La letra A, en la columna C y la fila B: 48 bytes a la VRAM
+L 0x9A80 vuelca_loseta La loseta A, en la columna C y la fila B de la pantalla
+L 0x9A96 suelto_9A96 Codigo que nadie llama: HL = BC x 8
+L 0x9A9F se_cortan Acarreo si se cortan dos tramos
+L 0x9AA7 quita_figuras Tapa todas las figuras y obliga a repintar lo que habia debajo
+L 0x9ABE repinta_ficha Obliga a repintar las losetas que tapa una ficha
+L 0x9AFB pinta_tren Pinta las losetas del tren que han cambiado
+L 0x9B07 pinta_cambios Pinta las losetas que han cambiado
+L 0x9B10 pinta_cambios_ya DE el mapa, HL el anterior, B y C los puntos
+L 0x9B37 copia_loseta El VDP copia la loseta A de la linea 212 a la pantalla
+L 0x9BA3 copia_loseta_tapada Lo mismo, a la hoja de montar y sin copiar el color 0
+L 0x9C12 copia_rectangulo El VDP copia un rectangulo: HL y DE de donde, HL' y DE' a donde
+L 0x9C63 copia_figura Lo mismo, sin copiar el color 0: asi se ve el fondo
+L 0x9CB4 suelto_9CB4 Codigo que nadie llama: un rectangulo de color, mezclado con lo que haya
+L 0x9CF9 pinta_rectangulo El VDP llena del color A un rectangulo: C y B donde, E el ancho y D el alto
+L 0x9D43 vuelca_filas B filas de C bytes, de HL a la VRAM en DE
+L 0x9D54 suelto_9D54 Codigo que nadie llama: vuelca filas del reves, para mirar al otro lado
+L 0x9D67 vuelca_una_fila B bytes de HL a la VRAM, en la linea D y la columna E
+L 0x9D8C suelto_9D8C Codigo que nadie llama: una fila del ultimo byte al primero
+L 0x9DB3 llama_bios Salta a la rutina IX de la BIOS
+L 0x9DBA suelto_9DBA Codigo que nadie llama: salta a la rutina IX de la SUB-ROM
+L 0x9DC1 suelto_9DC1 Codigo que nadie llama: lee el registro de estado A del VDP
+L 0x9DD7 suelto_9DD7 Codigo que nadie llama: D en el registro C del VDP
+L 0x9DE2 espera_al_vdp Hasta que el VDP acabe la orden anterior
+L 0x9DFC dibuja_fichas Recorre la lista: borra y pinta lo que ha cambiado
+L 0x9E48 borra_la_ficha La quita de la lista y corre el apuntador
+L 0x9E5E ficha_siguiente IX, la ficha siguiente de la lista; Z si no hay mas
+L 0x9E7B mete_en_lista Mete una ficha en su sitio de la lista de dibujo
+L 0x9ED8 saca_de_lista Quita de la lista la ficha IX
+L 0x9F0F suelto_9F0F Codigo que nadie llama: crea una ficha y la mete en la lista
+L 0x9F2C suelto_9F2C Codigo que nadie llama: busca una ficha libre y la borra
+L 0x9F50 suelto_9F50 Codigo que nadie llama: borra las doce fichas y la lista
+L 0x9F72 suelto_9F72 Codigo que nadie llama: crea una ficha con una lista de parejas campo y valor
+L 0x9F98 suelto_9F98 Codigo que nadie llama: cambia una ficha de sitio en la lista
+L 0x9FA1 mide_ficha Su dibujo, donde cae en la pantalla y que rectangulo hay que repintar
+L 0xA0D9 fuera_de_la_pantalla La marca para no dibujarla
+L 0xA0E2 busca_dibujo De tipo y postura al rectangulo del dibujo en la VRAM
+L 0xA113 columna_en_puntos C, los puntos de HL: seis por loseta; acarreo si no cabe
+L 0xA123 fila_en_puntos C, los puntos de HL: ocho por loseta; acarreo si no cabe
+L 0xA135 repinta_grupo Junta las fichas que se tocan con esta y las repinta de una vez
+L 0xA18E junta_ficha Si toca el rectangulo, la apunta y el rectangulo crece
+L 0xA1FE apunta_ficha Guarda IX en la lista de las que se repintan juntas
+L 0xA20C recupera_ficha IX, la siguiente de las apuntadas
+L 0xA21A lista_vacia La lista de las que se repintan juntas, desde el principio
+L 0xA221 monta_y_pinta Monta el rectangulo fuera de la pantalla: fondo, losetas y figuras; y lo copia
+L 0xA387 el_mayor A, el mayor de A y B
+L 0xA38B el_menor A, el menor de A y B
+L 0xA38F fondo_azul La pantalla entera, 256 por 212 puntos, de azul
+L 0xA39B borra_pantalla El rectangulo de juego en negro, y una espera
+L 0xA3B0 pinta_energia La barra de energia: amarilla la que queda, negra la gastada
+L 0xA3C4 trozo_de_barra Un trozo de la barra, tres puntos por unidad
+L 0xA3D8 pinta_fuerza La barra de fuerza del ladrillo, a lo alto
+L 0xA3F4 linea_de_fuerza Un trozo de la barra de fuerza, linea a linea
+L 0xA40A pinta_herramientas Las cuatro herramientas que lleva, en el marcador
+L 0xA44B dibujo_de_herramienta Donde esta en la VRAM la herramienta A, y cuanto mide
+L 0xA465 pinta_herramienta Una de las cuatro; un 0xFF la borra
+L 0xA485 suelto_A485 Codigo que nadie llama: el marcador, copiado de la linea 464 de la VRAM
+L 0xA499 marco El marcador entero, de la memoria a la VRAM
+L 0xA4B1 mira_truco G, O, D e Y a la vez en el titulo: vidas infinitas
+L 0xA4C0 quita_truco La K, durante la partida: vuelven a restarse las vidas
+L 0xA4CA cambia_resta Escribe en 0x71B8 la instruccion: dec a, o nada
+D 0x0103 0x1BAA decorados Los 70 decorados: cuantas piezas, y por cada una columna, fila y la pieza
+D 0x1BAA 0x1C36 tabla_decorados Donde empieza cada decorado, desde 0x0103
+D 0x1C36 0x2416 letras 42 letras de 6 x 8 puntos, un byte por punto: nada, A a Z, punto, interrogacion, dos puntos, 0 a 9 y dos restos
+D 0x2416 0x2426 restos_letras Dieciseis bytes que no usa nadie, entre las letras y las piezas
+D 0x2426 0x3388 piezas Las piezas de los decorados: ancho, alto y sus losetas; la 0 deja ver lo de debajo
+D 0x3388 0x33E4 figuras Por cada tipo, donde estan las direcciones de sus posturas
+D 0x33E4 0x3572 posturas Las direcciones de cada postura
+D 0x3572 0x37EE rectangulos Cada dibujo: X e Y en la hoja de la memoria de video, ancho y alto
+D 0x37EE 0x37F4 losetas_montacargas Las cinco losetas con las que se borra el montacargas, y 0xFF
+D 0x37F4 0x37FA losetas_montacargas_2 Las cinco del suelo del montacargas, y 0xFF
+D 0x37FA 0x3807 teclas Las seis teclas: cuantas, y bit y fila de cada una: RETURN, espacio, P, O, A y Q
+D 0x3807 0x3839 posturas_derecha Goody a la derecha, cinco bytes por accion: ritmo, primera postura, ultima y dos velocidades
+D 0x3839 0x386A posturas_izquierda Lo mismo, a la izquierda
+D 0x386A 0x3875 costados Que losetas se miran a cada lado de Goody, y 0xFF
+D 0x3875 0x38A0 cifras_salas La cifra de la caja de cada sala: sala, columna y fila; el bit 7 de la columna, ya cogida. La primera no se mira
+D 0x38A0 0x38FE rutinas_tipo La rutina de cada uno de los 47 tipos
+D 0x38FE 0x395C tamanos Alto y ancho, en losetas, de cada tipo
+D 0x395C 0x3A06 tabla_salas Donde esta la ficha de cada una de las 85 salas
+D 0x3A06 0x430D fichas_salas La ficha de cada sala: cuatro salidas, decorado, cuantos personajes, nueve bytes por cada uno, y sus rutinas propias
+D 0x430D 0x43E6 guiones El guion de cada tipo de personaje: ritmo, posturas, rutina, tamanio, y que lanza
+D 0x43E6 0x43EF escalera Lo que se sabe de la escalera: estado, X, columna, Y, fila
+D 0x43EF 0x4401 dibujos_herramientas Donde esta el rectangulo de cada herramienta, para el marcador
+D 0x4401 0x4441 herramientas Las ocho herramientas al empezar: sala, marca, tipo, postura, X e Y
+D 0x4441 0x4452 donde_valen Sala en la que vale cada herramienta, y 0xFF
+D 0x4452 0x4482 obstaculos Los ocho obstaculos: sala, si sigue, columna, fila, ancho y alto
+D 0x4482 0x4492 donde_se_levanta Sala, columna y fila en las que cae Goody
+D 0x4492 0x44C3 jarras Doce jarras: sala, si queda, columna y fila
+D 0x44C3 0x44E9 bolsas Las nueve bolsas de dinero: sala, si queda, columna y fila
+D 0x44E9 0x44F0 entradas_izquierda Salas en las que se corrige la fila si se entra por la izquierda, y 0xFF
+D 0x44F0 0x44F7 entradas_derecha Lo mismo por la derecha, y 0xFF
+D 0x44F7 0x453B topes_montacargas Decorado, tope de arriba, de abajo y columna de cada montacargas
+D 0x453B 0x4557 cubos Los cubos de basura con rata: sala, fila y columna
+D 0x4557 0x4588 sale_helicopteros Donde puede salir el helicoptero: sala, Y y columna
+D 0x4588 0x45A1 sale_gorilas Donde puede salir el gorila: sala, Y y columna
+D 0x45A1 0x45BE sale_ladrones Donde puede salir el del gorro blanco: sala, Y y columna
+D 0x45BE 0x45CF sale_rubias Donde puede salir la rubia: sala, Y y columna
+D 0x45CF 0x45E4 sale_policias Donde puede salir el policia: sala, Y y columna
+D 0x45E4 0x45EC posturas_perseguir Primera y ultima postura de los que persiguen a Goody, a cada lado
+D 0x45EC 0x45FC puerta_abierta Las 16 losetas de una puerta abierta del tren
+D 0x45FC 0x6B7C marcador El marcador entero: 40 filas de 240 puntos, un byte por punto
+D 0x6CCE 0x6CDB paseo Los que persiguen a Goody por el titulo: tipo y posturas; un 0xFF vuelve a empezar
+D 0x6D95 0x6D97 pila_del_arranque Donde estaba la pila al arrancar: a_empezar la repone
+D 0x734C 0x734D suelto_734C Un byte que nadie ejecuta
+D 0x7FB8 0x7FC4 angulos_camara Velocidad en X y en Y del disparo de la camara, segun a donde apunta
+D 0x8F27 0x8F3F ordenes_musica La rutina de cada orden de la partitura
+D 0x8F3F 0x8F40 envolvente_quieta Una envolvente que no hace nada
+D 0x965A 0x965C silencio Una partitura vacia
+D 0x971E 0x971F suelto_971E Un ret que nadie ejecuta
+D 0x978C 0x980D texto_titulo El titulo: GOODY y las teclas
+D 0x980D 0x98B5 texto_quiebra La caja fuerte abierta: OPERA SE HA QUEDADO SIN DINERO...
+D 0x98B5 0x98CC texto_no_funciona CUIDADO NO FUNCIONA
+D 0x98CC 0x994E texto_detenido AQUI SE ACABARON TUS CORRERIAS...
+D 0x9A0D 0x9A15 direcciones Los bits del mando de las ocho direcciones de la palanca
+D 0xA4A8 0xA4B1 teclas_truco Las teclas del truco: cuantas, y bit y fila de cada una: G, O, D, Y
+D 0xA4CE 0xA4CF vacio Un cero
+D 0xA4CF 0xA609 efectos Las partituras y las envolventes de los efectos
+D 0xA609 0xAB37 musica La musica del titulo, en tres canales, la de morir y la alarma, con sus envolventes
+D 0xAB37 0xAB72 efectos_sin_uso Cuatro efectos que no toca nadie
+D 0xAB72 0xAB8B envolventes Envolventes de la musica
+D 0xAB8B 0xAFF2 memoria Aqui van el mapa y las variables. En el disco esta lo que tenia esa memoria al encenderse: nada util
+D 0xAFF2 0xB100 restos_del_final Bytes sueltos, y desde 0xB000 otra copia del trozo de programa de 0xA100: el arranque la pisa
+C 0x6b7c el mapa y las variables
+C 0x6b7f a cero
+C 0x6b84 1771 bytes
+C 0x6b89 el mapa
+C 0x6b8f un 0xFF: loseta que no existe
+C 0x6b94 el mapa entero
+C 0x6b99 y el mapa anterior
+C 0x6ba1 la pantalla, de azul
+C 0x6ba7 pone la musica y el reloj en la interrupcion
+C 0x6bb0 a_empezar vuelve a esta pila desde cualquier sitio
+C 0x6bc8 el decorado del titulo
+C 0x6bd4 lista vacia
+C 0x6be6 el decorado del titulo
+C 0x6be9 y su gente
+C 0x6c29 el dinero, a cero
+C 0x6c2c puntos a cero
+C 0x6c2f solo una ficha
+C 0x6c34 la del jugador
+C 0x6c3a y detras
+C 0x6c3d el cero que la acaba
+C 0x6c40 Goody mira a la derecha y va el primero
+C 0x6c48 tambien el byte alto
+C 0x6c77 doce fichas de 39 bytes
+C 0x6ca9 cuantos objetos hay en la lista
+C 0x6cdb la lista de fichas, vacia
+C 0x6cf4 Goody, tipo 0, en la postura 23: anda a la izquierda
+C 0x6cf7 fila 16 y medio
+C 0x6d07 anima a los del tipo 0: posturas 0x17 a 0x1E
+C 0x6d33 fila 16 y un cuarto
+C 0x6d3d Goody sigue andando, posturas 0x17 a 0x1E
+C 0x6daf el decorado del titulo
+C 0x6db2 y su gente
+C 0x6e37 RETURN y abajo: la trampa
+C 0x6e3c RETURN e izquierda: la quita
+C 0x6e9e la postura de caer
+C 0x6ea7 hacia la izquierda
+C 0x6eb0 aun no cambia de postura
+C 0x6eed sube o baja?
+C 0x6ef3 una postura antes
+C 0x6ef4 la postura
+C 0x6f11 fraccion 0: el principio de la columna
+C 0x6f19 fraccion 0x80: a media loseta
+C 0x6f7c un paso mas de carrerilla
+C 0x6fe9 un paso mas de carrerilla
+C 0x7023 lleva carrerilla?
+C 0x7035 un paso menos de carrerilla
+C 0x7045 da en el techo
+C 0x7055 da en la pared
+C 0x7074 ocho pasos en el sitio
+C 0x7078 ya puede moverse
+C 0x7099 ya ha lanzado
+C 0x70a1 crea el arma
+C 0x70a4 la fuerza, a cero
+C 0x70ac la postura de saltar
+C 0x70bb salta
+C 0x70c2 con carrerilla, salto largo
+C 0x70c8 su sonido
+C 0x70ce sin ella, da un salto en el sitio
+C 0x70de mira hacia donde iba
+C 0x70e1 en el sitio
+C 0x70e5 ocho pasos
+C 0x7165 la postura de caer
+C 0x716e hacia la izquierda
+C 0x7177 aun no cambia de postura
+C 0x718f hacia donde mira
+C 0x719b la postura de quieto
+C 0x71a0 el ritmo
+C 0x71a2 la primera postura
+C 0x71a4 la ultima
+C 0x71a6 velocidad en X; un 0 no la cambia
+C 0x71ae velocidad en Y
+C 0x721d hasta la ultima postura
+C 0x726a a la izquierda, la otra postura
+C 0x7296 la mitad del ancho
+C 0x729e la loseta de debajo
+C 0x72a9 hasta la fila 19
+C 0x72ab se ha salido por abajo?
+C 0x72b3 la fila
+C 0x72b4 y la columna de los pies
+C 0x72cb pisa suelo
+C 0x72d6 dos bytes por tipo
+C 0x72e1 x 32: en 32 partes de loseta
+C 0x72ea el ancho, solo en el byte alto
+C 0x72f4 los bordes, a cero
+C 0x7310 la fila 19
+C 0x736e empieza por el bit 4
+C 0x7379 la primera loseta
+C 0x737c el paso a la siguiente
+C 0x7381 0xFF: acaba este lado
+C 0x7384 donde esta
+C 0x7391 el bit de ese lado
+C 0x739d el bit siguiente
+C 0x73bf 200 vueltas por cada una
+C 0x73f0 y su gente
+C 0x740b 0xA0: hacia arriba, y a la derecha
+C 0x744d no hay sala
+C 0x7455 se queda en la columna 0
+C 0x745a la columna 37: aparece por la derecha
+C 0x7466 la salida de ese lado
+C 0x7474 aparece por la izquierda
+C 0x74e8 por aqui ha entrado
+C 0x74eb sin nada raro
+C 0x74f7 las once fichas de los demas
+C 0x762d la fila 15: mas abajo no baja
+C 0x764a en el centro justo de la escalera
+C 0x76aa diez filas
+C 0x76b5 la columna de la derecha
+C 0x76bc la escalera se pinta de abajo arriba
+C 0x76be quedan filas?
+C 0x76fb diez filas de fondo
+C 0x770a la columna de la derecha
+C 0x7714 la fila de encima
+C 0x7716 quedan filas?
+C 0x771a en el Goody de MSX1 tampoco hace nada
+C 0x772c el boton de la escalera
+C 0x772f marcado como apretado en esta vuelta
+C 0x7731 ya estaba apretado en la anterior?
+C 0x7733 si: no se repite
+C 0x7734 si esta a salvo
+C 0x7737 bit 3: a salvo, nada le para ni le mata
+C 0x7739 ocho bolsas: 800 pesetas
+C 0x773b el dinero
+C 0x773e y a seguir con el mando
+C 0x7740 el boton de la escalera
+C 0x7743 marcado como apretado en esta vuelta
+C 0x7745 ya estaba apretado en la anterior?
+C 0x7747 si: no se repite
+C 0x7748 si esta a salvo
+C 0x774b quita el bit 3: vuelve a morir
+C 0x774d el mando, otra vez en A
+C 0x7750 hecho
+C 0x7751 el registro R: cambia con cada instruccion
+C 0x775f cifra 2
+C 0x7765 cifra 3
+C 0x776b cifra 4
+C 0x7771 cifra 5
+C 0x7777 cifra 6
+C 0x777d cifra 7
+C 0x7783 cifra 8
+C 0x7789 cifra 9
+C 0x778f cifra 10
+C 0x7795 cifra 11
+C 0x779b cifra 12
+C 0x77a1 cifra 13
+C 0x77af la ultima postura tambien vale
+C 0x77b3 se ha salido de las posturas?
+C 0x77b9 vuelve a la primera
+C 0x77e5 cada E pasos
+C 0x77ed la siguiente
+C 0x77f0 la postura siguiente
+C 0x77f8 y la cuenta, a cero
+C 0x77fb acarreo: ha cambiado
+C 0x77fd la ultima postura, otra vez
+C 0x77fe A = 1: ha dado la vuelta entera
+C 0x7801 A, la ultima postura
+C 0x780b la fila
+C 0x780e x 8 y x 32: por 40
+C 0x7812 DE, por ocho
+C 0x781e BS: al titulo
+C 0x7824 STOP
+C 0x782a espera a que la suelte
+C 0x782f a que la pulse otra vez
+C 0x7834 y a que la suelte
+C 0x7841 la semilla por 256, que luego pierde tres veces lo que habia: por 253
+C 0x784d lo que se ha llevado la resta
+C 0x7883 una fila de alto
+C 0x788a la columna siguiente
+C 0x788b una columna menos
+C 0x7890 la fila siguiente
+C 0x7891 una fila menos
+C 0x7896 0xFF: fin
+C 0x7899 un 0: fila y columna
+C 0x78ba no hace falta: se pisa dos ordenes mas abajo
+C 0x78cd cuarenta columnas
+C 0x78d2 a la linea siguiente
+C 0x78d4 la fila siguiente
+C 0x78d5 25 filas
+C 0x78da o arriba del todo
+C 0x78e4 la columna
+C 0x78e5 la fila
+C 0x78eb la columna siguiente
+C 0x78f4 la posicion
+C 0x78fa ocho bytes mas alla
+C 0x7904 la posicion
+C 0x7915 el byte de delante: la marca de recogido
+C 0x7943 el guion, menos 7: ahi estan los tramos
+C 0x7973 busca su tamano
+C 0x797d los 35 bytes, a cero
+C 0x7988 viva
+C 0x798c recien entrada
+C 0x79a9 la siguiente
+C 0x79ad todas ocupadas
+C 0x79c3 X e Y
+C 0x79cb un byte de la posicion
+C 0x79d9 y hacia donde mira
+C 0x7a09 un byte de la posicion
+C 0x7a27 acarreo: esta por debajo
+C 0x7a31 acarreo: a la izquierda
+C 0x7a63 muerto no choca
+C 0x7a77 dos filas mas abajo
+C 0x7acc mas el ancho
+C 0x7ace la X del otro
+C 0x7ae1 se cortan en X?
+C 0x7ae5 en X no se tocan
+C 0x7aec x 8: en puntos
+C 0x7aef mas el alto
+C 0x7af3 la Y del otro
+C 0x7b01 y en Y?
+C 0x7b06 doce fichas
+C 0x7b15 es de ese tipo?
+C 0x7b1a la siguiente
+C 0x7b37 es de ese tipo?
+C 0x7b3c la siguiente
+C 0x7b47 la postura que se busca
+C 0x7b58 39 bytes por ficha
+C 0x7b78 la siguiente
+C 0x7bec la fila del cubo
+C 0x7bee la columna del cubo
+C 0x7bfb losetas 0x65 y 0x8D: la tapa abierta
+C 0x7c67 losetas 0x64 y 0x67: la tapa cerrada
+C 0x7c9a losetas 0x64 y 0x67: la tapa cerrada
+C 0x7ce4 tipo 38: el policia
+C 0x7cef tipo 30: el del gorro blanco
+C 0x7cfa tipo 31: la rubia
+C 0x7d05 tipo 7: el gorila
+C 0x7d10 tipo 23: el helicoptero
+C 0x7e4e posturas 0 a 6
+C 0x7e57 posturas 7 a 13
+C 0x8061 a la derecha
+C 0x8067 hacia el lado de Goody
+C 0x806e si no cambia de sentido, sigue
+C 0x80ab bit 5: el borde derecho
+C 0x80b3 bit 4: el izquierdo
+C 0x822d si el tope es la fila 1
+C 0x822f el de arriba del todo?
+C 0x8232 empieza dos filas mas abajo
+C 0x8233 fila 3
+C 0x82e9 la columna siguiente
+C 0x831a la fila de arriba del montacargas
+C 0x8322 la fila de debajo del montacargas
+C 0x8329 una fila de alto
+C 0x835a A = 1: no hay escalera, NZ
+C 0x841b aun no ha corrido ninguna columna
+C 0x8442 nueve filas de tren
+C 0x844d corre 39 losetas a la derecha
+C 0x8450 la primera columna, vacia
+C 0x8451 78: el final de la fila siguiente
+C 0x8454 DE, el destino
+C 0x8455 una menos que HL
+C 0x8457 quedan filas?
+C 0x845b nueve filas de tren
+C 0x846b 40 losetas por fila
+C 0x846f la fila siguiente
+C 0x8470 del destino
+C 0x8474 quedan filas?
+C 0x849d cuatro filas
+C 0x84ae la columna siguiente
+C 0x84b0 quedan columnas?
+C 0x84b3 la fila siguiente
+C 0x84b4 la columna
+C 0x84b7 vuelve a la primera columna
+C 0x84b9 quedan filas?
+C 0x84c6 cuatro filas
+C 0x84d3 la columna siguiente
+C 0x84d5 quedan columnas?
+C 0x84d8 la fila siguiente
+C 0x84d9 la columna
+C 0x84dc vuelve a la primera columna
+C 0x84de quedan filas?
+C 0x84e5 cuantas hay
+C 0x84f7 IX a cero, para sumarle DE
+C 0x84fd viva?
+C 0x850c dos bytes por tipo
+C 0x8517 la rutina de su tipo
+C 0x8524 la siguiente de la lista
+C 0x85b9 a tope hacia abajo: 0x7F
+C 0x8618 0x69: el lado derecho de la escalera
+C 0x8620 0x66: el lado izquierdo
+C 0x865f B = 0: agua 0x3A
+C 0x8667 B = 1: agua 0x0B
+C 0x866b B = 2: agua 0x0C
+C 0x866f B = 3: agua 0x14
+C 0x8685 un segundo mas
+C 0x868c cada tres
+C 0x8693 18: la columna del tablon de la derecha
+C 0x869c o una columna antes, si va hacia la izquierda
+C 0x86c5 la columna de despues
+C 0x86e8 18 losetas
+C 0x86f3 la columna siguiente
+C 0x86f5 quedan losetas?
+C 0x8730 fila 4: por el pasillo de arriba
+C 0x8734 fila 16: por el de abajo
+C 0x874c por el pasillo de arriba
+C 0x874e la fila
+C 0x8751 por el de abajo
+C 0x8753 la fila
+C 0x8789 cuatro bytes por objeto
+C 0x878d cuantos hay en la lista
+C 0x879d B, 11: el tipo de la bolsa
+C 0x87b3 cuantos hay en la lista
+C 0x87d8 fraccion 0x20: la bolsa
+C 0x87e2 H a cero: solo cuentan las vidas
+C 0x885a que cifra de las trece es
+C 0x88a0 -1: se cuenta desde cero
+C 0x88b0 una cifra mas
+C 0x891a que herramienta
+C 0x8963 0x40: un cuarto de loseta por paso
+C 0x897f 0x20: un octavo de loseta por paso
+C 0x898b la fila 4 es el tope
+C 0x8990 ha llegado?
+C 0x8994 la fila 16 es el tope
+C 0x8997 ha llegado?
+C 0x89a8 la columna 4 es el tope
+C 0x89ad ha llegado?
+C 0x89b1 la columna 36 es el tope
+C 0x89b4 ha llegado?
+C 0x8a1d una menos
+C 0x8a22 de 0 pasa a 9
+C 0x8a27 una mas
+C 0x8a2e HL, la cifra
+C 0x8a2f H a cero
+C 0x8a95 la herramienta que ha salido, en A
+C 0x8be2 1: sigue cerrado
+C 0x8be4 esta cerrado?
+C 0x8c3e las losetas de ancho
+C 0x8c40 la fila
+C 0x8c41 la columna
+C 0x8c49 la columna siguiente
+C 0x8c4e la fila siguiente
+C 0x8ccb la columna de Goody
+C 0x8cce la puerta de la izquierda
+C 0x8cd2 la de la derecha
+C 0x8cd5 su fila
+C 0x8cd8 14: al nivel del vagon
+C 0x8cdc a la altura del suelo del vagon
+C 0x8e2c dos bytes por decorado
+C 0x8e31 donde empieza cada uno
+C 0x8e38 el decorado
+C 0x8e3e cuantas piezas lleva
+C 0x8e43 la fila
+C 0x8e49 x 8 y x 32: por 40
+C 0x8e56 mas la columna
+C 0x8e62 la pieza
+C 0x8e66 su ancho
+C 0x8e68 y su alto
+C 0x8e6a las filas de la pieza
+C 0x8e6c una loseta
+C 0x8e6e la 0 no tapa
+C 0x8e70 la pone en el mapa
+C 0x8e73 hasta el ancho de la pieza
+C 0x8e75 a la fila siguiente
+C 0x8e76 40: la fila siguiente
+C 0x8e78 en el mapa
+C 0x8e79 DE, ya en la fila de abajo
+C 0x8e7c el acarreo pasa a D
+C 0x8e7e quedan filas en la pieza?
+C 0x8e81 cuatro bytes por pieza
+C 0x8e87 la pieza siguiente
+C 0x8e8a el mapa entero
+C 0x8eb0 el sexto byte: el primer personaje
+C 0x8eb6 el quinto byte: el decorado
+C 0x8ebc cuantos son
+C 0x8ec6 ya recogido?
+C 0x8ecf tipo 0: es el jugador
+C 0x8ed8 el jugador ya esta?
+C 0x8eec nueve bytes cada uno
+C 0x8efd cuantas rutinas
+C 0x8f02 una por una
+C 0x8f44 borra los tres canales
+C 0x8f49 el byte siguiente: asi el ldir lo llena todo de ceros
+C 0x8f51 todos los tonos, sin ruido
+C 0x8f59 el primer canal
+C 0x8f60 el segundo canal
+C 0x8f67 el tercer canal
+C 0x8f75 1: el segundo canal
+C 0x8f7c 2: el tercer canal
+C 0x8f84 C, el canal que se mira
+C 0x8f88 1: el segundo canal
+C 0x8f90 el canal, otra vez en A
+C 0x8f97 A, otra vez el canal
+C 0x8f9e A, otra vez el canal
+C 0x8faf 1: el segundo canal
+C 0x8ffc 1: el primer canal
+C 0x9005 2: el segundo canal
+C 0x900e 3: el tercer canal
+C 0x9025 volumen del canal C
+C 0x902d y su periodo
+C 0x9032 el periodo, por dos
+C 0x903e y su byte alto
+C 0x904d volumen del canal B
+C 0x9055 y su periodo
+C 0x905a el periodo, por dos
+C 0x9066 y su byte alto, con lo que se lleva
+C 0x9075 volumen del canal A
+C 0x907d y su periodo
+C 0x9082 el periodo, por dos
+C 0x908e y su byte alto
+C 0x9097 la mezcla
+C 0x90a1 no ha cambiado
+C 0x90a2 el ruido, si ha cambiado
+C 0x90c2 queda nota?
+C 0x90d4 la partitura ha dicho que pare
+C 0x90dd sigue leyendo ordenes
+C 0x90e8 ya acabo
+C 0x90e9 cuadros que faltan para el dato siguiente
+C 0x90ef una vuelta menos de espera
+C 0x90f6 vuelve a empezar la espera
+C 0x90ff 0x80: vuelta a empezar
+C 0x910e 0x81: se queda asi
+C 0x9118 lo que se suma al volumen
+C 0x9123 suma al volumen
+C 0x9124 de 0 a 15
+C 0x9145 0x80: vuelta a empezar
+C 0x9154 0x81: se queda asi
+C 0x915e lo que se suma al periodo
+C 0x916e con signo
+C 0x9173 suma al periodo
+C 0x9181 la orden
+C 0x9188 dos bytes por orden
+C 0x919a la partitura a la que va
+C 0x91af el periodo
+C 0x91b9 lo que dura
+C 0x91c9 las envolventes, desde el principio
+C 0x91d8 la espera de volumen, desde el principio
+C 0x91fc que canal es
+C 0x9203 el ruido del canal A del chip
+C 0x920c el ruido del canal B
+C 0x9211 el ruido del canal C
+C 0x921c que canal es
+C 0x9220 el ruido del canal A del chip
+C 0x9229 el ruido del canal B
+C 0x922e el ruido del canal C
+C 0x9236 marca que ha cambiado
+C 0x9280 la pila esta vacia: fin
+C 0x9299 el valor
+C 0x92b0 byte bajo
+C 0x92b2 byte alto
+C 0x92c2 byte alto
+C 0x92c4 byte bajo
+C 0x930d a tope
+C 0x9317 a tope
+C 0x932d otra vez la misma X
+C 0x9338 y otra
+C 0x9343 desde la posicion anterior
+C 0x9367 positivo: B a cero
+C 0x9369 negativo
+C 0x936c negativo: B a 0xFF
+C 0x9378 en +5 esta la rutina
+C 0x9384 cada cuantos pasos cambia
+C 0x9385 mira a la izquierda: las otras posturas
+C 0x938e la primera
+C 0x9390 la ultima
+C 0x939a el ritmo de su guion
+C 0x93ad IY a cero, para sumarle DE
+C 0x93b3 el alto
+C 0x93b6 y el ancho
+C 0x93ec a la izquierda
+C 0x93f2 la velocidad
+C 0x93ff hacia arriba
+C 0x940c E, la distancia
+C 0x940d el triple
+C 0x940e el doble mas una vez
+C 0x940f E, el triple
+C 0x945d el sonido de lanzar
+C 0x9469 que tipo lanza
+C 0x947d la marca de quien lo lanza
+C 0x948c uno mas en el aire
+C 0x9493 el guion
+C 0x9499 los tramos van detras
+C 0x9543 el azar que ha salido
+C 0x959f la velocidad en Y
+C 0x95a0 la velocidad en X
+C 0x95b4 sube o baja?
+C 0x9601 media vuelta
+C 0x964a cuantas filas tiene de alto
+C 0x9693 una interrupcion mas
+C 0x9697 50: un segundo
+C 0x969f avisa
+C 0x96a1 la musica y los efectos, 60 veces por segundo
+C 0x96a4 aqui queda el gancho de antes
+C 0x96a5 el gancho de antes: cinco bytes
+C 0x96a6 se copian aqui encima
+C 0x96a7 cuando se pone la interrupcion
+C 0x96a8 cinco huecos: el gancho de antes
+C 0x96aa empieza en -1
+C 0x96ac diez mil
+C 0x96af diez miles
+C 0x96b6 mil
+C 0x96b9 empieza en -1
+C 0x96bb miles
+C 0x96c3 cien
+C 0x96c6 empieza en -1
+C 0x96c8 centenas
+C 0x96cf diez
+C 0x96d2 empieza en -1
+C 0x96d4 decenas
+C 0x96ee 0xFF: fin de las cifras
+C 0x96fc las cifras que se piden
+C 0x96fd cinco menos las que se piden
+C 0x9700 las que se saltan
+C 0x9712 la escribe
+C 0x9715 la columna siguiente
+C 0x9725 DE a cero, que pinta_dinero no usa
+C 0x9730 la cifra 0 va en la columna 26
+C 0x9732 la columna de la que toca
+C 0x9748 la columna siguiente
+C 0x9996 mientras cambia el gancho
+C 0x9997 el gancho de la interrupcion
+C 0x999a al final de la nuestra
+C 0x999d cinco bytes
+C 0x99a0 lo que hubiera sigue funcionando
+C 0x99a2 el codigo de jp
+C 0x99a4 la nuestra
+C 0x99a7 el codigo, en el gancho
+C 0x99aa y su direccion
+C 0x99ad hecho
+C 0x99b1 el valor
+C 0x99ba el cursor y los dos mandos
+C 0x99c2 la palanca esta quieta
+C 0x99c7 el mando que toca
+C 0x99c8 0, el cursor; 1 y 2, los mandos
+C 0x99cd sin pulsar
+C 0x99d4 las seis teclas
+C 0x99d7 aun no hay ninguna pulsada
+C 0x99d9 cuantas son
+C 0x99db las teclas
+C 0x99dd y su fila
+C 0x99de un bit por tecla
+C 0x99e9 pulsada
+C 0x99f0 junta mandos y teclas
+C 0x99f5 una antes de los bits de las direcciones
+C 0x99f8 cuenta hasta la direccion
+C 0x99ff sus bits
+C 0x9a07 bit 4: disparo
+C 0x9a1e solo la tecla que se mira
+C 0x9a41 fila 7, BS
+C 0x9a47 fila 7, STOP
+C 0x9a4e fila 8, el espacio
+C 0x9a55 guarda HL
+C 0x9a56 guarda DE
+C 0x9a57 guarda BC
+C 0x9a58 el numero de letra
+C 0x9a59 en HL
+C 0x9a5b por dos
+C 0x9a5c por cuatro
+C 0x9a5d por ocho
+C 0x9a5e por 16
+C 0x9a5f lo guarda para luego
+C 0x9a60 por 32
+C 0x9a61 lo que era por 16
+C 0x9a62 por 48: seis por ocho puntos
+C 0x9a63 las letras
+C 0x9a66 la suya
+C 0x9a67 la fila
+C 0x9a68 por dos
+C 0x9a69 por cuatro
+C 0x9a6a por ocho puntos
+C 0x9a6b seis lineas mas abajo
+C 0x9a6d la linea de la VRAM
+C 0x9a6e en la primera pagina
+C 0x9a70 la columna
+C 0x9a71 por dos
+C 0x9a72 por tres
+C 0x9a73 por seis puntos
+C 0x9a74 ocho puntos de margen
+C 0x9a76 ocho filas de seis bytes
+C 0x9a79 la escribe
+C 0x9a7c repone BC
+C 0x9a7d repone DE
+C 0x9a7e repone HL
+C 0x9a7f hecho
+C 0x9a80 guarda HL
+C 0x9a81 guarda DE
+C 0x9a82 guarda BC
+C 0x9a83 guarda que loseta es
+C 0x9a84 la fila
+C 0x9a85 por dos
+C 0x9a86 por cuatro
+C 0x9a87 por ocho puntos
+C 0x9a88 la linea
+C 0x9a89 la columna
+C 0x9a8a por dos
+C 0x9a8b por tres
+C 0x9a8c por seis puntos
+C 0x9a8d la X
+C 0x9a8e que loseta es
+C 0x9a8f la copia el VDP
+C 0x9a92 repone BC
+C 0x9a93 repone DE
+C 0x9a94 repone HL
+C 0x9a95 hecho
+C 0x9a96 la columna
+C 0x9a97 la fila, por 256
+C 0x9a98 x 8
+C 0x9a9f el final del otro
+C 0x9aa0 acaba uno antes de que empiece el otro?
+C 0x9aa3 el final de este
+C 0x9aa4 o al reves?
+C 0x9aa5 acarreo: se cortan
+C 0x9aa7 la ficha de Goody
+C 0x9aab esta viva?
+C 0x9aaf si: a repintar lo que tapa
+C 0x9ab2 39 bytes por ficha
+C 0x9ab5 la siguiente
+C 0x9ab7 su primer byte
+C 0x9aba un 0xFF acaba la lista
+C 0x9abb no: otra
+C 0x9abd hecho
+C 0x9abe su fila de antes
+C 0x9ac1 y su columna
+C 0x9ac4 esa loseta, en el mapa
+C 0x9ac7 el ancho del dibujo, en puntos
+C 0x9aca cuenta desde cero
+C 0x9acc una loseta mas
+C 0x9acd de seis en seis puntos
+C 0x9acf hasta que se acaba el ancho
+C 0x9ad1 una mas, por si va a medias
+C 0x9ad2 y otra, por el otro lado
+C 0x9ad3 el alto, en puntos
+C 0x9ad6 entre dos
+C 0x9ad8 entre cuatro
+C 0x9ada entre ocho: en losetas
+C 0x9adc una mas, por si va a medias
+C 0x9add y otra
+C 0x9ade 40 losetas por fila
+C 0x9ae1 una loseta que no existe: distinta de la que haya
+C 0x9ae3 guarda el ancho y el alto
+C 0x9ae4 guarda donde empieza la fila
+C 0x9ae5 obliga a repintarla
+C 0x9ae6 la de la derecha
+C 0x9ae7 todo el ancho
+C 0x9ae9 el final del mapa
+C 0x9aec sin acarreo
+C 0x9aed se ha salido por abajo?
+C 0x9aef si: lo deja
+C 0x9af1 donde empezaba la fila
+C 0x9af2 la fila de debajo
+C 0x9af3 el ancho y el alto
+C 0x9af4 una fila menos
+C 0x9af5 quedan: otra
+C 0x9af7 hecho
+C 0x9af8 donde empezaba la fila
+C 0x9af9 el ancho y el alto
+C 0x9afa hecho
+C 0x9afb la fila 10 del mapa
+C 0x9afe la misma, del mapa anterior
+C 0x9b01 la linea 80
+C 0x9b03 la X de la primera
+C 0x9b05 solo de ahi para abajo
+C 0x9b07 el mapa
+C 0x9b0a el mapa anterior
+C 0x9b0d la esquina de arriba a la izquierda
+C 0x9b10 la loseta que toca
+C 0x9b11 es la que ya esta pintada?
+C 0x9b12 si: no se pinta
+C 0x9b14 guarda por donde va el anterior
+C 0x9b15 guarda por donde va el mapa
+C 0x9b16 guarda el punto
+C 0x9b17 la copia el VDP
+C 0x9b1a el punto
+C 0x9b1b por donde va el mapa
+C 0x9b1c por donde va el anterior
+C 0x9b1d la siguiente del anterior
+C 0x9b1e la siguiente del mapa
+C 0x9b1f seis puntos
+C 0x9b21 mas a la derecha
+C 0x9b22 la X nueva
+C 0x9b23 240: el final de la fila?
+C 0x9b25 no: otra
+C 0x9b27 la primera de la fila
+C 0x9b29 ocho puntos
+C 0x9b2b mas abajo
+C 0x9b2c la Y nueva
+C 0x9b2d 160: el final del cuadro?
+C 0x9b2f no: otra fila
+C 0x9b31 avisa
+C 0x9b33 de que el fondo esta recien pintado
+C 0x9b36 hecho
+C 0x9b37 que la musica no entre a media orden
+C 0x9b38 guarda el punto de destino
+C 0x9b39 la loseta
+C 0x9b3a ocho por columna de la hoja
+C 0x9b3c por dos
+C 0x9b3d por cuatro
+C 0x9b3e por ocho puntos
+C 0x9b3f la linea dentro de la hoja
+C 0x9b40 en DE
+C 0x9b42 la hoja empieza en la linea 212
+C 0x9b45 la Y de donde sale
+C 0x9b46 la loseta
+C 0x9b47 entre dos
+C 0x9b48 la columna, por cuatro
+C 0x9b4a lo guarda para luego
+C 0x9b4b por dos
+C 0x9b4c por seis puntos
+C 0x9b4d la X de donde sale
+C 0x9b4e el punto de destino
+C 0x9b4f el estado 2 del VDP
+C 0x9b51 al VDP
+C 0x9b53 registro 15
+C 0x9b55 elige que estado se lee
+C 0x9b57 un respiro para el VDP
+C 0x9b58 un respiro para el VDP
+C 0x9b59 lee el estado
+C 0x9b5b le queda algo de la orden de antes?
+C 0x9b5d si: espera
+C 0x9b5f un cero
+C 0x9b60 el estado 0, el que espera la BIOS
+C 0x9b62 registro 15
+C 0x9b64 elige que estado se lee
+C 0x9b66 desde el registro 32
+C 0x9b68 al VDP
+C 0x9b6a registro 17
+C 0x9b6c los que se escriban van seguidos
+C 0x9b6e X de donde sale
+C 0x9b6f al VDP
+C 0x9b71 un cero
+C 0x9b72 byte alto
+C 0x9b74 Y de donde sale
+C 0x9b75 al VDP
+C 0x9b77 byte alto
+C 0x9b78 al VDP
+C 0x9b7a X de destino
+C 0x9b7b ocho puntos de margen
+C 0x9b7d al VDP
+C 0x9b7f un cero
+C 0x9b80 byte alto
+C 0x9b82 Y de destino
+C 0x9b83 seis lineas de margen
+C 0x9b85 al VDP
+C 0x9b87 un cero
+C 0x9b88 byte alto
+C 0x9b8a seis puntos de ancho
+C 0x9b8c al VDP
+C 0x9b8e un cero
+C 0x9b8f byte alto
+C 0x9b91 ocho de alto
+C 0x9b93 al VDP
+C 0x9b95 un cero
+C 0x9b96 byte alto
+C 0x9b98 un cero
+C 0x9b99 el color, que no se usa
+C 0x9b9b hacia la derecha y hacia abajo
+C 0x9b9d HMMM: copiar de un sitio a otro
+C 0x9b9f adelante
+C 0x9ba1 la musica ya puede entrar
+C 0x9ba2 hecho
+C 0x9ba3 que la musica no entre a media orden
+C 0x9ba4 guarda el punto de destino
+C 0x9ba5 la loseta
+C 0x9ba6 ocho por columna de la hoja
+C 0x9ba8 por dos
+C 0x9ba9 por cuatro
+C 0x9baa por ocho puntos
+C 0x9bab la linea dentro de la hoja
+C 0x9bac en DE
+C 0x9bae la hoja empieza en la linea 212
+C 0x9bb1 la Y de donde sale
+C 0x9bb2 la loseta
+C 0x9bb3 entre dos
+C 0x9bb4 la columna, por cuatro
+C 0x9bb6 lo guarda para luego
+C 0x9bb7 por dos
+C 0x9bb8 por seis puntos
+C 0x9bb9 la X de donde sale
+C 0x9bba el punto de destino
+C 0x9bbb el estado 2 del VDP
+C 0x9bbd al VDP
+C 0x9bbf registro 15
+C 0x9bc1 elige que estado se lee
+C 0x9bc3 un respiro para el VDP
+C 0x9bc4 un respiro para el VDP
+C 0x9bc5 lee el estado
+C 0x9bc7 le queda algo de la orden de antes?
+C 0x9bc9 si: espera
+C 0x9bcb un cero
+C 0x9bcc el estado 0, el que espera la BIOS
+C 0x9bce registro 15
+C 0x9bd0 elige que estado se lee
+C 0x9bd2 desde el registro 32
+C 0x9bd4 al VDP
+C 0x9bd6 registro 17
+C 0x9bd8 los que se escriban van seguidos
+C 0x9bda X de donde sale
+C 0x9bdb al VDP
+C 0x9bdd un cero
+C 0x9bde byte alto
+C 0x9be0 Y de donde sale
+C 0x9be1 al VDP
+C 0x9be3 byte alto
+C 0x9be4 al VDP
+C 0x9be6 X de destino: fuera de la pantalla
+C 0x9be7 al VDP
+C 0x9be9 un cero
+C 0x9bea byte alto
+C 0x9bec la Y, dentro de la mesa de montar
+C 0x9bed en BC
+C 0x9bef la mesa empieza en la linea 212
+C 0x9bf2 la Y de destino
+C 0x9bf3 byte bajo
+C 0x9bf4 al VDP
+C 0x9bf6 byte alto
+C 0x9bf7 al VDP
+C 0x9bf9 seis puntos de ancho
+C 0x9bfb al VDP
+C 0x9bfd un cero
+C 0x9bfe byte alto
+C 0x9c00 ocho de alto
+C 0x9c02 al VDP
+C 0x9c04 un cero
+C 0x9c05 byte alto
+C 0x9c07 un cero
+C 0x9c08 el color, que no se usa
+C 0x9c0a hacia la derecha y hacia abajo
+C 0x9c0c HMMM: copiar de un sitio a otro
+C 0x9c0e adelante
+C 0x9c10 la musica ya puede entrar
+C 0x9c11 hecho
+C 0x9c12 que la musica no entre a media orden
+C 0x9c13 el estado 2 del VDP
+C 0x9c15 al VDP
+C 0x9c17 registro 15
+C 0x9c19 elige que estado se lee
+C 0x9c1b un respiro para el VDP
+C 0x9c1c un respiro para el VDP
+C 0x9c1d lee el estado
+C 0x9c1f le queda algo de la orden de antes?
+C 0x9c21 si: espera
+C 0x9c23 un cero
+C 0x9c24 el estado 0, el que espera la BIOS
+C 0x9c26 registro 15
+C 0x9c28 elige que estado se lee
+C 0x9c2a desde el registro 32
+C 0x9c2c al VDP
+C 0x9c2e registro 17
+C 0x9c30 los que se escriban van seguidos
+C 0x9c32 X de donde sale
+C 0x9c33 al VDP
+C 0x9c35 byte alto
+C 0x9c36 al VDP
+C 0x9c38 Y de donde sale
+C 0x9c39 al VDP
+C 0x9c3b byte alto
+C 0x9c3c al VDP
+C 0x9c3e al otro juego de registros
+C 0x9c3f X de destino
+C 0x9c40 al VDP
+C 0x9c42 byte alto
+C 0x9c43 al VDP
+C 0x9c45 Y de destino
+C 0x9c46 al VDP
+C 0x9c48 byte alto
+C 0x9c49 al VDP
+C 0x9c4b al primer juego de registros
+C 0x9c4c el ancho
+C 0x9c4d al VDP
+C 0x9c4f un cero
+C 0x9c50 byte alto
+C 0x9c52 el alto
+C 0x9c53 al VDP
+C 0x9c55 un cero
+C 0x9c56 byte alto
+C 0x9c58 un cero
+C 0x9c59 el color, que no se usa
+C 0x9c5b hacia la derecha y hacia abajo
+C 0x9c5d HMMM: copiar de un sitio a otro
+C 0x9c5f adelante
+C 0x9c61 la musica ya puede entrar
+C 0x9c62 hecho
+C 0x9c63 que la musica no entre a media orden
+C 0x9c64 el estado 2 del VDP
+C 0x9c66 al VDP
+C 0x9c68 registro 15
+C 0x9c6a elige que estado se lee
+C 0x9c6c un respiro para el VDP
+C 0x9c6d un respiro para el VDP
+C 0x9c6e lee el estado
+C 0x9c70 le queda algo de la orden de antes?
+C 0x9c72 si: espera
+C 0x9c74 un cero
+C 0x9c75 el estado 0, el que espera la BIOS
+C 0x9c77 registro 15
+C 0x9c79 elige que estado se lee
+C 0x9c7b desde el registro 32
+C 0x9c7d al VDP
+C 0x9c7f registro 17
+C 0x9c81 los que se escriban van seguidos
+C 0x9c83 X de donde sale
+C 0x9c84 al VDP
+C 0x9c86 byte alto
+C 0x9c87 al VDP
+C 0x9c89 Y de donde sale
+C 0x9c8a al VDP
+C 0x9c8c byte alto
+C 0x9c8d al VDP
+C 0x9c8f al otro juego de registros
+C 0x9c90 X de destino
+C 0x9c91 al VDP
+C 0x9c93 byte alto
+C 0x9c94 al VDP
+C 0x9c96 Y de destino
+C 0x9c97 al VDP
+C 0x9c99 byte alto
+C 0x9c9a al VDP
+C 0x9c9c al primer juego de registros
+C 0x9c9d el ancho
+C 0x9c9e al VDP
+C 0x9ca0 un cero
+C 0x9ca1 byte alto
+C 0x9ca3 el alto
+C 0x9ca4 al VDP
+C 0x9ca6 un cero
+C 0x9ca7 byte alto
+C 0x9ca9 un cero
+C 0x9caa el color, que no se usa
+C 0x9cac hacia la derecha y hacia abajo
+C 0x9cae LMMM con TIMP: copiar todo menos el color 0
+C 0x9cb0 adelante
+C 0x9cb2 la musica ya puede entrar
+C 0x9cb3 hecho
+C 0x9cb4 que la musica no entre a media orden
+C 0x9cb5 guarda el color
+C 0x9cb6 el estado 2 del VDP
+C 0x9cb8 al VDP
+C 0x9cba registro 15
+C 0x9cbc elige que estado se lee
+C 0x9cbe un respiro para el VDP
+C 0x9cbf un respiro para el VDP
+C 0x9cc0 lee el estado
+C 0x9cc2 le queda algo de la orden de antes?
+C 0x9cc4 si: espera
+C 0x9cc6 un cero
+C 0x9cc7 el estado 0, el que espera la BIOS
+C 0x9cc9 registro 15
+C 0x9ccb elige que estado se lee
+C 0x9ccd desde el registro 36
+C 0x9ccf al VDP
+C 0x9cd1 registro 17
+C 0x9cd3 los que se escriban van seguidos
+C 0x9cd5 la X
+C 0x9cd6 al VDP
+C 0x9cd8 un cero
+C 0x9cd9 byte alto
+C 0x9cdb la Y
+C 0x9cdc al VDP
+C 0x9cde un cero
+C 0x9cdf byte alto
+C 0x9ce1 el ancho
+C 0x9ce2 al VDP
+C 0x9ce4 un cero
+C 0x9ce5 byte alto
+C 0x9ce7 el alto
+C 0x9ce8 al VDP
+C 0x9cea un cero
+C 0x9ceb byte alto
+C 0x9ced el color
+C 0x9cee al VDP
+C 0x9cf0 un cero
+C 0x9cf1 hacia la derecha y hacia abajo
+C 0x9cf3 LMMV con XOR: mezclar el color con lo que haya
+C 0x9cf5 adelante
+C 0x9cf7 la musica ya puede entrar
+C 0x9cf8 hecho
+C 0x9cf9 que la musica no entre a media orden
+C 0x9cfa guarda el color
+C 0x9cfb el estado 2 del VDP
+C 0x9cfd al VDP
+C 0x9cff registro 15
+C 0x9d01 elige que estado se lee
+C 0x9d03 un respiro para el VDP
+C 0x9d04 un respiro para el VDP
+C 0x9d05 lee el estado
+C 0x9d07 le queda algo de la orden de antes?
+C 0x9d09 si: espera
+C 0x9d0b un cero
+C 0x9d0c el estado 0, el que espera la BIOS
+C 0x9d0e registro 15
+C 0x9d10 elige que estado se lee
+C 0x9d12 desde el registro 36
+C 0x9d14 al VDP
+C 0x9d16 registro 17
+C 0x9d18 los que se escriban van seguidos
+C 0x9d1a la X
+C 0x9d1b al VDP
+C 0x9d1d un cero
+C 0x9d1e byte alto
+C 0x9d20 la Y
+C 0x9d21 al VDP
+C 0x9d23 un cero
+C 0x9d24 byte alto
+C 0x9d26 el ancho
+C 0x9d27 al VDP
+C 0x9d29 es cero?
+C 0x9d2a cero quiere decir 256
+C 0x9d2c lo es
+C 0x9d2e si no, cero
+C 0x9d2f byte alto
+C 0x9d31 el alto
+C 0x9d32 al VDP
+C 0x9d34 un cero
+C 0x9d35 byte alto
+C 0x9d37 el color
+C 0x9d38 al VDP
+C 0x9d3a un cero
+C 0x9d3b hacia la derecha y hacia abajo
+C 0x9d3d HMMV: llenar un rectangulo
+C 0x9d3f adelante
+C 0x9d41 la musica ya puede entrar
+C 0x9d42 hecho
+C 0x9d43 que no haya una orden a medias
+C 0x9d46 guarda las filas que quedan
+C 0x9d47 guarda el byte alto de la direccion
+C 0x9d48 guarda la linea y la columna
+C 0x9d49 los bytes de cada fila
+C 0x9d4a una fila
+C 0x9d4d la linea y la columna
+C 0x9d4e la linea siguiente: 256 bytes
+C 0x9d4f el byte alto
+C 0x9d50 las filas que quedan
+C 0x9d51 otra
+C 0x9d53 hecho
+C 0x9d67 que la musica no entre a media orden
+C 0x9d68 guarda el bit 16
+C 0x9d69 guarda la linea y la columna
+C 0x9d6a por dos
+C 0x9d6c por dos
+C 0x9d6e por cuatro
+C 0x9d70 por cuatro
+C 0x9d72 los bits 14 a 16
+C 0x9d73 solo tres
+C 0x9d75 al VDP
+C 0x9d77 registro 14
+C 0x9d79 donde se escribe
+C 0x9d7b la linea y la columna
+C 0x9d7c el bit 16
+C 0x9d7d byte bajo de la direccion
+C 0x9d7f byte alto
+C 0x9d80 los bits 8 a 13
+C 0x9d82 escribir
+C 0x9d84 al VDP
+C 0x9d86 el puerto de datos
+C 0x9d88 la fila entera
+C 0x9d8a la musica ya puede entrar
+C 0x9d8b hecho
+C 0x9db3 la ranura de la BIOS
+C 0x9db7 CALSLT
+C 0x9de2 que la musica no entre a media orden
+C 0x9de3 guarda A
+C 0x9de4 el estado 2 del VDP
+C 0x9de6 al VDP
+C 0x9de8 registro 15
+C 0x9dea elige que estado se lee
+C 0x9dec lee el estado
+C 0x9dee le queda algo de la orden de antes?
+C 0x9df0 si: espera
+C 0x9df2 un cero
+C 0x9df3 el estado 0, el que espera la BIOS
+C 0x9df5 registro 15
+C 0x9df7 elige que estado se lee
+C 0x9df9 repone A
+C 0x9dfa la musica ya puede entrar
+C 0x9dfb hecho
+C 0x9dfc guarda la ficha de quien llama
+C 0x9dfe la lista de fichas
+C 0x9e02 IX, la siguiente
+C 0x9e05 no hay mas
+C 0x9e07 quieta?
+C 0x9e0b no: a medirla
+C 0x9e0d hay que borrarla?
+C 0x9e11 no: la siguiente
+C 0x9e13 fuera de la lista
+C 0x9e16 la lista ha corrido un sitio
+C 0x9e18 dos bytes
+C 0x9e1a la ficha queda libre
+C 0x9e1e la siguiente
+C 0x9e20 donde cae y que hay que repintar
+C 0x9e23 la siguiente
+C 0x9e25 segunda vuelta: IX, la siguiente
+C 0x9e28 no hay mas
+C 0x9e2a quieta?
+C 0x9e2e si: la siguiente
+C 0x9e30 ya la ha repintado otra?
+C 0x9e34 no: la repinta, con las que toca
+C 0x9e37 para el cuadro que viene
+C 0x9e3b ya no es nueva
+C 0x9e3f la siguiente
+C 0x9e41 la ficha de quien llama
+C 0x9e43 un cero
+C 0x9e44 el fondo ya no esta recien pintado
+C 0x9e47 hecho
+C 0x9e48 la ficha queda libre
+C 0x9e4c fuera de la lista
+C 0x9e4f por donde iba dibuja_fichas
+C 0x9e53 sin acarreo
+C 0x9e54 estaba antes o despues?
+C 0x9e56 despues: no importa
+C 0x9e57 antes: la lista ha corrido un sitio
+C 0x9e58 dos bytes
+C 0x9e59 lo corrige
+C 0x9e5d hecho
+C 0x9e5e byte bajo de la direccion
+C 0x9e61 o el alto
+C 0x9e64 cero: se acaba la lista
+C 0x9e66 el principio de la lista, para otra vez
+C 0x9e6a con Z: no hay mas
+C 0x9e6b guarda DE
+C 0x9e6c byte bajo
+C 0x9e6f al byte de al lado
+C 0x9e71 byte alto
+C 0x9e74 IY, ya en la que viene despues
+C 0x9e76 la ficha
+C 0x9e77 en IX
+C 0x9e79 repone DE
+C 0x9e7a hecho
+C 0x9e7b guarda la ficha
+C 0x9e7d orden cero?
+C 0x9e7e no
+C 0x9e80 el uno: Goody va delante de los que tienen mas
+C 0x9e81 su orden en la lista
+C 0x9e84 C, el orden
+C 0x9e85 cuantas hay
+C 0x9e88 en B
+C 0x9e89 la lista de fichas
+C 0x9e8d byte bajo
+C 0x9e90 o el alto
+C 0x9e93 cero: va la ultima
+C 0x9e95 la direccion de la ficha
+C 0x9e98 byte alto
+C 0x9e9b lo guarda para luego
+C 0x9e9c en IX
+C 0x9e9e su orden
+C 0x9ea1 es mayor que el de la nueva?
+C 0x9ea2 si: aqui va
+C 0x9ea4 la siguiente
+C 0x9ea6 dos bytes por ficha
+C 0x9ea8 una menos
+C 0x9ea9 la siguiente
+C 0x9eab guarda las que quedan
+C 0x9eac las que hay detras
+C 0x9ead dos bytes por ficha
+C 0x9eae en C
+C 0x9eaf en BC
+C 0x9eb1 el sitio
+C 0x9eb3 en HL
+C 0x9eb4 y el cero del final
+C 0x9eb5 el ultimo byte
+C 0x9eb6 lo guarda para luego
+C 0x9eb7 en DE
+C 0x9eb8 un sitio mas alla
+C 0x9eb9 dos bytes
+C 0x9eba los dos del cero
+C 0x9ebb corre las de detras
+C 0x9ebd las que quedan
+C 0x9ebe la ficha nueva
+C 0x9ec0 la guarda
+C 0x9ec2 en HL
+C 0x9ec3 byte bajo, en su sitio
+C 0x9ec6 byte alto
+C 0x9ec9 cuantas fichas hay en la lista
+C 0x9ecc una mas
+C 0x9ecd hecho
+C 0x9ece el cero del final
+C 0x9ed2 byte alto
+C 0x9ed6 la escribe en su sitio
+C 0x9ed8 la ficha
+C 0x9eda en HL
+C 0x9edb cuantas hay
+C 0x9ede en B
+C 0x9edf la lista de fichas
+C 0x9ee2 byte bajo
+C 0x9ee3 al byte de al lado
+C 0x9ee4 es esta?
+C 0x9ee5 no
+C 0x9ee7 byte alto
+C 0x9ee8 es esta?
+C 0x9ee9 si
+C 0x9eeb la siguiente
+C 0x9eec quedan?
+C 0x9eee no estaba
+C 0x9eef las que hay detras
+C 0x9ef0 cuantas son
+C 0x9ef1 ninguna
+C 0x9ef3 dos bytes por ficha
+C 0x9ef4 donde empieza su sitio
+C 0x9ef5 lo guarda para luego
+C 0x9ef6 otra vez
+C 0x9ef7 en HL
+C 0x9ef8 la siguiente
+C 0x9ef9 dos bytes
+C 0x9efa cuantos bytes
+C 0x9efb en BC
+C 0x9efd y el cero
+C 0x9efe del final
+C 0x9eff corre las de detras
+C 0x9f01 cuantas fichas hay en la lista
+C 0x9f04 una menos
+C 0x9f05 HL, el sitio que ocupaba
+C 0x9f06 hecho
+C 0x9f07 donde empieza su sitio
+C 0x9f08 lo guarda para luego
+C 0x9f09 un cero
+C 0x9f0a byte bajo
+C 0x9f0b al byte de al lado
+C 0x9f0c byte alto
+C 0x9f0d una menos
+C 0x9fa1 recien puesta?
+C 0x9fa5 no
+C 0x9fa7 entonces no tiene sitio anterior
+C 0x9faa a medirla
+C 0x9fac lo que ocupaba
+C 0x9faf en puntos
+C 0x9fb2 lo apunta
+C 0x9fb6 donde estaba
+C 0x9fb9 en puntos
+C 0x9fbc lo apunta
+C 0x9fc0 sus avisos
+C 0x9fc3 los apunta
+C 0x9fc6 de momento, dentro de la pantalla
+C 0x9fca quita la otra marca
+C 0x9fce escondida?
+C 0x9fd2 si: no se mide
+C 0x9fd4 su rectangulo en la hoja
+C 0x9fd7 la X
+C 0x9fda en losetas
+C 0x9fdd asoma por la izquierda?
+C 0x9fdf no
+C 0x9fe1 entonces empieza en la X 0
+C 0x9fe5 un cero
+C 0x9fe8 sin acarreo
+C 0x9fe9 lo que queda fuera
+C 0x9feb en puntos
+C 0x9fee fuera del todo
+C 0x9ff1 el ancho
+C 0x9ff4 menos lo que queda fuera
+C 0x9ff5 nada a la vista
+C 0x9ff8 nada a la vista
+C 0x9ffb el ancho que se ve
+C 0x9ffe la X del dibujo
+C 0xa001 sin lo que queda fuera
+C 0xa002 ya cortado
+C 0xa005 a por la Y
+C 0xa007 la X, en HL
+C 0xa008 en puntos
+C 0xa00b fuera por la derecha
+C 0xa00e la X, en puntos
+C 0xa011 240: el borde derecho
+C 0xa013 lo que cabe
+C 0xa014 le cabe entero?
+C 0xa017 si
+C 0xa019 si no, solo lo que cabe
+C 0xa01c la Y
+C 0xa01f en losetas
+C 0xa022 asoma por arriba?
+C 0xa024 no
+C 0xa026 entonces empieza en la Y 0
+C 0xa02a un cero
+C 0xa02d sin acarreo
+C 0xa02e lo que queda fuera
+C 0xa030 en puntos
+C 0xa033 fuera del todo
+C 0xa036 el alto
+C 0xa039 menos lo que queda fuera
+C 0xa03a nada a la vista
+C 0xa03d nada a la vista
+C 0xa040 el alto que se ve
+C 0xa043 la Y del dibujo
+C 0xa046 sin lo que queda fuera
+C 0xa047 ya cortado
+C 0xa04a a por el rectangulo
+C 0xa04c la Y, en HL
+C 0xa04d en puntos
+C 0xa050 fuera por abajo
+C 0xa053 la Y, en puntos
+C 0xa056 160: el borde de abajo
+C 0xa058 lo que cabe
+C 0xa059 le cabe entero?
+C 0xa05c si
+C 0xa05e si no, solo lo que cabe
+C 0xa061 recien puesta?
+C 0xa065 si: solo cuenta donde esta
+C 0xa067 los avisos que tenia
+C 0xa06a estaba fuera de la pantalla?
+C 0xa06c no: cuenta donde estaba y donde esta
+C 0xa06e escondida?
+C 0xa072 si: nada que pintar
+C 0xa074 la X
+C 0xa077 borde izquierdo
+C 0xa07a mas el ancho
+C 0xa07d borde derecho
+C 0xa080 la Y
+C 0xa083 borde de arriba
+C 0xa086 mas el alto
+C 0xa089 borde de abajo
+C 0xa08c hecho
+C 0xa08d donde estaba
+C 0xa091 la X de ahora
+C 0xa094 cual esta mas a la izquierda?
+C 0xa095 la de ahora
+C 0xa097 borde izquierdo, el de antes
+C 0xa09a a por la Y
+C 0xa09c borde izquierdo, el de ahora
+C 0xa09f la Y de ahora
+C 0xa0a2 cual esta mas arriba?
+C 0xa0a3 la de ahora
+C 0xa0a5 borde de arriba, el de antes
+C 0xa0a8 a por el otro lado
+C 0xa0aa borde de arriba, el de ahora
+C 0xa0ad el ancho que tenia
+C 0xa0b0 donde acababa por la derecha
+C 0xa0b1 en C
+C 0xa0b2 el alto que tenia
+C 0xa0b5 donde acababa por abajo
+C 0xa0b6 en B
+C 0xa0b7 la X de ahora
+C 0xa0ba mas el ancho
+C 0xa0bd cual llega mas a la derecha?
+C 0xa0be el de antes
+C 0xa0c0 borde derecho, el de ahora
+C 0xa0c3 a por el de abajo
+C 0xa0c5 borde derecho, el de antes
+C 0xa0c8 la Y de ahora
+C 0xa0cb mas el alto
+C 0xa0ce cual llega mas abajo?
+C 0xa0cf el de antes
+C 0xa0d1 borde de abajo, el de ahora
+C 0xa0d4 hecho
+C 0xa0d5 borde de abajo, el de antes
+C 0xa0d8 hecho
+C 0xa0d9 no se dibuja
+C 0xa0dd y lo recordara el cuadro que viene
+C 0xa0e1 hecho
+C 0xa0e2 la tabla de figuras
+C 0xa0e5 en BC
+C 0xa0e7 su tipo
+C 0xa0ea sin acarreo
+C 0xa0eb dos bytes por tipo
+C 0xa0ed la entrada de su tipo
+C 0xa0ee byte bajo
+C 0xa0ef al byte de al lado
+C 0xa0f0 byte alto
+C 0xa0f1 las posturas de ese tipo
+C 0xa0f2 su postura
+C 0xa0f5 sin acarreo
+C 0xa0f6 dos bytes por postura
+C 0xa0f8 la entrada de su postura
+C 0xa0f9 byte bajo
+C 0xa0fa al byte de al lado
+C 0xa0fb byte alto
+C 0xa0fc el rectangulo
+C 0xa0fd la X en la hoja
+C 0xa0fe al byte de al lado
+C 0xa0ff la apunta
+C 0xa102 la Y
+C 0xa103 al byte de al lado
+C 0xa104 la hoja empieza en la linea 276, 20 mas alla de la pagina
+C 0xa106 la apunta
+C 0xa109 el ancho
+C 0xa10a al byte de al lado
+C 0xa10b el alto
+C 0xa10c lo apunta
+C 0xa10f lo apunta
+C 0xa112 hecho
+C 0xa113 39: la ultima columna
+C 0xa115 se sale?
+C 0xa116 si: con acarreo
+C 0xa117 el bit alto de la fraccion
+C 0xa119 por dos
+C 0xa11b por dos
+C 0xa11c el siguiente bit
+C 0xa11e por cuatro
+C 0xa120 por seis: cuatro mas dos
+C 0xa121 en C
+C 0xa122 sin acarreo: cabe
+C 0xa123 19: la ultima fila
+C 0xa125 se sale?
+C 0xa126 si: con acarreo
+C 0xa127 un bit de la fraccion
+C 0xa129 por dos
+C 0xa12b otro
+C 0xa12d por cuatro
+C 0xa12f otro
+C 0xa131 por ocho
+C 0xa133 en C
+C 0xa134 sin acarreo: cabe
+C 0xa135 la lista del grupo, vacia
+C 0xa138 una ficha
+C 0xa13a en el grupo
+C 0xa13d su borde izquierdo
+C 0xa140 el del grupo
+C 0xa143 su borde derecho
+C 0xa146 el del grupo
+C 0xa149 su borde de arriba
+C 0xa14c el del grupo
+C 0xa14f su borde de abajo
+C 0xa152 el del grupo
+C 0xa155 esta en el grupo
+C 0xa159 la apunta
+C 0xa15c un cero
+C 0xa15d el rectangulo no ha crecido
+C 0xa160 guarda la ficha
+C 0xa162 guarda por donde va la lista
+C 0xa164 IX, la siguiente
+C 0xa167 no hay mas
+C 0xa169 ya esta en un grupo?
+C 0xa16d si: la siguiente
+C 0xa16f si toca al grupo, entra
+C 0xa172 la siguiente
+C 0xa174 por donde iba la lista
+C 0xa176 si ha entrado alguna
+C 0xa179 se pregunta
+C 0xa17a no: el grupo esta completo
+C 0xa17c un cero
+C 0xa17d a ver si con el nuevo tamanio entra otra
+C 0xa180 la ficha
+C 0xa182 otra vuelta
+C 0xa184 la ficha
+C 0xa186 la guarda
+C 0xa188 pinta el grupo entero
+C 0xa18b la ficha
+C 0xa18d hecho
+C 0xa18e su borde izquierdo
+C 0xa191 y el derecho
+C 0xa194 el izquierdo del grupo
+C 0xa197 el derecho del grupo
+C 0xa19b en D
+C 0xa19c se cortan a lo ancho?
+C 0xa19f no: fuera
+C 0xa1a0 su borde de arriba
+C 0xa1a3 y el de abajo
+C 0xa1a6 el de arriba del grupo
+C 0xa1a9 el de abajo del grupo
+C 0xa1ad en D
+C 0xa1ae se cortan a lo alto?
+C 0xa1b1 no: fuera
+C 0xa1b2 su borde izquierdo
+C 0xa1b5 el del grupo
+C 0xa1b8 el que este mas a la izquierda
+C 0xa1bb en E
+C 0xa1bc su borde derecho
+C 0xa1bf el del grupo
+C 0xa1c2 el que este mas a la derecha
+C 0xa1c5 en D
+C 0xa1c6 lo que mediria a lo ancho
+C 0xa1c7 58: el ancho de la mesa de montar
+C 0xa1c9 no cabe: fuera
+C 0xa1ca su borde de arriba
+C 0xa1cd el del grupo
+C 0xa1d0 el que este mas arriba
+C 0xa1d3 en L
+C 0xa1d4 su borde de abajo
+C 0xa1d7 el del grupo
+C 0xa1da el que este mas abajo
+C 0xa1dd en H
+C 0xa1de lo que mediria a lo alto
+C 0xa1df 56: el alto de la mesa de montar
+C 0xa1e1 no cabe: fuera
+C 0xa1e2 los bordes nuevos
+C 0xa1e6 los otros dos
+C 0xa1e9 entra en el grupo
+C 0xa1ec avisa
+C 0xa1ee de que el rectangulo ha crecido
+C 0xa1f1 ya no hay que pintarla aparte
+C 0xa1f5 esta en el grupo
+C 0xa1f9 cuantas son
+C 0xa1fc una mas
+C 0xa1fd hecho
+C 0xa1fe por donde va la lista del grupo
+C 0xa201 la ficha
+C 0xa203 en BC
+C 0xa204 byte bajo
+C 0xa205 al byte de al lado
+C 0xa206 byte alto
+C 0xa207 al byte de al lado
+C 0xa208 para la proxima
+C 0xa20b hecho
+C 0xa20c por donde va la lista del grupo
+C 0xa20f byte bajo
+C 0xa210 al byte de al lado
+C 0xa211 byte alto
+C 0xa212 al byte de al lado
+C 0xa213 para la proxima
+C 0xa216 la ficha
+C 0xa217 en IX
+C 0xa219 hecho
+C 0xa21a la lista del grupo
+C 0xa21d desde el principio
+C 0xa220 hecho
+C 0xa221 el fondo esta recien pintado?
+C 0xa224 se pregunta
+C 0xa225 si: hay que montar
+C 0xa227 cuantas fichas hay en el grupo
+C 0xa22a una sola?
+C 0xa22c no: hay que montar
+C 0xa22e la lista del grupo
+C 0xa231 byte bajo
+C 0xa232 al byte de al lado
+C 0xa233 byte alto
+C 0xa234 la ficha
+C 0xa235 sus avisos
+C 0xa236 estaba fuera de la pantalla?
+C 0xa238 no: hay que montar
+C 0xa23a y sigue fuera?
+C 0xa23c entonces no hay nada que pintar
+C 0xa23f bordes izquierdo y derecho
+C 0xa243 bordes de arriba y de abajo
+C 0xa247 el derecho
+C 0xa248 menos el izquierdo
+C 0xa249 el ancho
+C 0xa24a el de abajo
+C 0xa24b menos el de arriba
+C 0xa24c B, el borde de arriba
+C 0xa24d E, el ancho
+C 0xa24e D, el alto
+C 0xa24f lo apunta
+C 0xa253 la esquina
+C 0xa257 la Y
+C 0xa258 los puntos que sobran de la loseta
+C 0xa25a en H
+C 0xa25b entre dos
+C 0xa25d entre cuatro
+C 0xa25f entre ocho: la fila
+C 0xa261 la X
+C 0xa262 cuenta desde cero
+C 0xa264 una columna mas
+C 0xa265 seis puntos
+C 0xa267 hasta que no queda
+C 0xa269 lo que sobra
+C 0xa26b en L
+C 0xa26c la primera loseta
+C 0xa270 los puntos que sobran
+C 0xa273 el ancho
+C 0xa276 mas lo que sobra
+C 0xa277 cuenta desde cero
+C 0xa279 una loseta mas
+C 0xa27a seis puntos
+C 0xa27c hasta que no queda
+C 0xa27e queda algo a medias?
+C 0xa280 no
+C 0xa282 si: una loseta mas
+C 0xa283 el alto
+C 0xa286 mas lo que sobra
+C 0xa287 en H
+C 0xa288 queda algo a medias?
+C 0xa28a el alto
+C 0xa28b no
+C 0xa28d si: una loseta mas
+C 0xa28f entre dos
+C 0xa291 entre cuatro
+C 0xa293 entre ocho: en losetas
+C 0xa295 en D
+C 0xa296 cuantas losetas son
+C 0xa29a los puntos que sobran
+C 0xa29d 192: ahi empieza la mesa de montar
+C 0xa29f mas lo que sobra
+C 0xa2a0 la X
+C 0xa2a1 212: su primera linea
+C 0xa2a3 mas lo que sobra
+C 0xa2a4 la Y
+C 0xa2a5 la esquina, en la mesa
+C 0xa2a9 el ancho y el alto
+C 0xa2ad cero: transparente para las figuras y negro para el fondo
+C 0xa2ae borra ese trozo de la mesa
+C 0xa2b1 la columna y la fila
+C 0xa2b5 la fila
+C 0xa2b6 en HL
+C 0xa2b8 en BC
+C 0xa2b9 otra vez
+C 0xa2ba por dos
+C 0xa2bb por cuatro
+C 0xa2bc por cinco
+C 0xa2bd por diez
+C 0xa2be por 20
+C 0xa2bf por 40 losetas por fila
+C 0xa2c0 en DE
+C 0xa2c2 mas la columna
+C 0xa2c3 el mapa
+C 0xa2c6 la primera loseta
+C 0xa2c7 en BC
+C 0xa2c9 la X de la mesa: 192
+C 0xa2cb cuantas losetas son
+C 0xa2cf guarda cuantas quedan
+C 0xa2d0 guarda por donde va el mapa
+C 0xa2d1 guarda la X de la mesa
+C 0xa2d2 guarda el punto
+C 0xa2d3 guarda por donde va el mapa
+C 0xa2d4 guarda cuantas quedan
+C 0xa2d5 la loseta
+C 0xa2d6 aire?
+C 0xa2d7 no: la copia a la mesa
+C 0xa2da cuantas quedan
+C 0xa2db por donde va el mapa
+C 0xa2dc el punto
+C 0xa2dd seis puntos
+C 0xa2df mas a la derecha
+C 0xa2e0 la X
+C 0xa2e1 la loseta siguiente
+C 0xa2e2 una menos
+C 0xa2e3 otra
+C 0xa2e5 la X de la mesa
+C 0xa2e6 ocho puntos
+C 0xa2e8 mas abajo
+C 0xa2e9 la Y
+C 0xa2ea donde empezaba la fila
+C 0xa2eb 40 losetas por fila
+C 0xa2ee la de debajo
+C 0xa2ef cuantas quedan
+C 0xa2f0 una fila menos
+C 0xa2f1 otra
+C 0xa2f3 la lista del grupo, desde el principio
+C 0xa2f6 por donde iba dibuja_fichas
+C 0xa2fa cuantas fichas hay en el grupo
+C 0xa2fd guarda la ficha de quien llama
+C 0xa2ff guarda cuantas quedan
+C 0xa300 IX, la siguiente
+C 0xa303 hay que borrarla?
+C 0xa307 no
+C 0xa309 fuera: ya esta repuesto su fondo
+C 0xa30c la siguiente
+C 0xa30f fuera de la pantalla?
+C 0xa313 si: no se pinta
+C 0xa315 escondida?
+C 0xa319 no: a pintarla
+C 0xa31b su sitio de ahora pasa a ser el anterior
+C 0xa31e la siguiente
+C 0xa321 la X del dibujo en la hoja
+C 0xa324 byte alto
+C 0xa326 la Y del dibujo
+C 0xa329 en la segunda pagina
+C 0xa32b al otro juego de registros
+C 0xa32c la esquina del grupo
+C 0xa330 la X de la figura
+C 0xa333 dentro del grupo
+C 0xa334 la esquina de la mesa
+C 0xa338 la X en la mesa
+C 0xa339 en E
+C 0xa33a byte alto
+C 0xa33c la Y de la figura
+C 0xa33f un cero
+C 0xa340 en HL
+C 0xa341 la Y del grupo
+C 0xa342 en BC
+C 0xa343 dentro del grupo
+C 0xa345 la Y de la mesa
+C 0xa349 byte alto
+C 0xa34b la Y en la mesa
+C 0xa34c vuelve al primer juego de registros
+C 0xa34d el ancho
+C 0xa350 el alto
+C 0xa353 la pinta en la mesa, sin tapar con el color 0
+C 0xa356 su sitio de ahora pasa a ser el anterior
+C 0xa359 cuantas quedan
+C 0xa35a una menos
+C 0xa35b otra
+C 0xa35e la ficha de quien llama
+C 0xa360 por donde iba dibuja_fichas
+C 0xa364 la esquina de la mesa
+C 0xa368 la Y
+C 0xa369 byte alto
+C 0xa36b byte alto de la X
+C 0xa36c al otro juego de registros
+C 0xa36d la esquina, en la pantalla
+C 0xa371 la Y
+C 0xa372 byte alto
+C 0xa374 byte alto de la X
+C 0xa375 seis lineas de margen
+C 0xa378 la Y
+C 0xa379 cambia: ahora la X
+C 0xa37a ocho puntos de margen
+C 0xa37d la X
+C 0xa37e cada una en su sitio
+C 0xa37f al primer juego de registros
+C 0xa380 el ancho y el alto
+C 0xa384 a la pantalla de una vez: asi no parpadea
+C 0xa387 cual es mayor?
+C 0xa388 A
+C 0xa389 B
+C 0xa38a hecho
+C 0xa38b cual es menor?
+C 0xa38c A
+C 0xa38d B
+C 0xa38e hecho
+C 0xa38f desde la esquina
+C 0xa392 212 lineas
+C 0xa394 256 puntos
+C 0xa396 azul
+C 0xa398 la pinta
+C 0xa39b seis lineas de margen
+C 0xa39d ocho puntos de margen
+C 0xa39f 160 de alto
+C 0xa3a1 240 de ancho
+C 0xa3a3 negro
+C 0xa3a4 lo pinta
+C 0xa3a7 65536 vueltas
+C 0xa3aa espera
+C 0xa3ad y otras tantas
+C 0xa3b0 la energia
+C 0xa3b3 se ha acabado?
+C 0xa3b4 desde el principio de la barra
+C 0xa3b7 si: toda negra
+C 0xa3b9 amarillo
+C 0xa3bb la que queda
+C 0xa3be 22 es la barra entera
+C 0xa3c0 menos la que queda
+C 0xa3c1 esta llena: hecho
+C 0xa3c2 negro, lo gastado
+C 0xa3c4 cuantos puntos de energia
+C 0xa3c5 por dos
+C 0xa3c6 por tres puntos cada uno
+C 0xa3c7 el ancho
+C 0xa3c8 dos lineas de alto
+C 0xa3ca la X 32: ahi empieza la barra
+C 0xa3cc mas lo ya pintado
+C 0xa3cd la X
+C 0xa3ce lo pintado hasta aqui
+C 0xa3cf el color
+C 0xa3d0 la linea 190
+C 0xa3d2 guarda la cuenta
+C 0xa3d3 lo pinta
+C 0xa3d6 la cuenta
+C 0xa3d7 hecho
+C 0xa3d8 la linea 168
+C 0xa3da la X 94
+C 0xa3dc la fuerza, de 0 a 60
+C 0xa3df en E
+C 0xa3e0 60 es la barra entera
+C 0xa3e2 lo que falta
+C 0xa3e3 esta llena
+C 0xa3e5 negro
+C 0xa3e8 lo que falta, arriba
+C 0xa3eb la fuerza
+C 0xa3ee nada?
+C 0xa3ef entonces, hecho
+C 0xa3f0 azul
+C 0xa3f2 el mismo en las dos: todas las lineas iguales
+C 0xa3f4 guarda lo que falta
+C 0xa3f5 guarda el punto
+C 0xa3f6 una linea
+C 0xa3f8 nueve puntos
+C 0xa3fa un color
+C 0xa3fb o el otro, a rayas
+C 0xa3fc para la linea siguiente
+C 0xa3fd lo guarda para luego
+C 0xa3fe la linea
+C 0xa401 el color
+C 0xa402 el punto
+C 0xa403 la de debajo
+C 0xa404 lo que falta
+C 0xa405 cuatro puntos de fuerza por linea
+C 0xa407 quedan: otra
+C 0xa409 hecho
+C 0xa40a donde esta cada herramienta en la hoja
+C 0xa40e lo guarda para luego
+C 0xa410 la primera que lleva
+C 0xa413 su rectangulo
+C 0xa416 X 159
+C 0xa419 la pinta
+C 0xa41c donde esta cada una
+C 0xa41e lo guarda para luego
+C 0xa420 la segunda
+C 0xa423 su rectangulo
+C 0xa426 X 182
+C 0xa429 la pinta
+C 0xa42c donde esta cada una
+C 0xa42e lo guarda para luego
+C 0xa430 la tercera
+C 0xa433 su rectangulo
+C 0xa436 X 205
+C 0xa439 la pinta
+C 0xa43c donde esta cada una
+C 0xa43e la que tiene a mano
+C 0xa441 su rectangulo
+C 0xa444 X 226: la casilla de la derecha
+C 0xa447 la pinta
+C 0xa44a hecho
+C 0xa44b ninguna?
+C 0xa44d entonces, nada
+C 0xa44e dos bytes por herramienta
+C 0xa44f en DE
+C 0xa450 byte alto
+C 0xa452 su sitio en la tabla
+C 0xa454 byte bajo
+C 0xa457 byte alto
+C 0xa45a la X en la hoja
+C 0xa45b al byte de al lado
+C 0xa45c guarda cual es
+C 0xa45d la Y
+C 0xa45e la hoja empieza en la linea 276
+C 0xa460 en L
+C 0xa461 la segunda pagina
+C 0xa463 cual es
+C 0xa464 hecho
+C 0xa465 ninguna?
+C 0xa467 si: la borra
+C 0xa469 guarda la X
+C 0xa46a la X en la hoja
+C 0xa46b byte alto
+C 0xa46d 16 de alto
+C 0xa46f 18 de ancho
+C 0xa471 al otro juego de registros
+C 0xa472 la X de la casilla
+C 0xa473 la linea 171
+C 0xa476 al primer juego de registros
+C 0xa477 la copia
+C 0xa47a la X
+C 0xa47b la linea 171
+C 0xa47d 16 de alto
+C 0xa47f 18 de ancho
+C 0xa481 negro
+C 0xa482 la borra
+C 0xa499 el dibujo del marcador
+C 0xa49c la linea 166
+C 0xa49f la X 8
+C 0xa4a1 240 puntos por fila
+C 0xa4a3 40 filas
+C 0xa4a5 lo escribe entero
+C 0xa4b1 G, O, D e Y
+C 0xa4b4 junta un bit por cada una apretada
+C 0xa4b7 lo que hay
+C 0xa4ba las cuatro?
+C 0xa4bc no
+C 0xa4bd cero: el codigo de nop, que no hace nada
+C 0xa4be lo escribe
+C 0xa4c0 fila 4 del teclado
+C 0xa4c2 la K
+C 0xa4c4 apretada?
+C 0xa4c7 no
+C 0xa4c8 0x3D: el codigo de dec a
+C 0xa4ca en pierde_vida, donde quita una vida
+C 0xa4cd hecho
